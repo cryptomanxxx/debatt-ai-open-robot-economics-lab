@@ -14,7 +14,7 @@ This is a steady-state budget before taxes, financing and capital opportunity co
 
 ## Model sequence
 
-RE-001 through RE-006 are implemented. Each future module must publish inputs, units, timing, outputs and a falsifiable comparison.
+RE-001 through RE-007 are implemented. Each future module must publish inputs, units, timing, outputs and a falsifiable comparison.
 
 | ID | Question | Test or output |
 |---|---|---|
@@ -117,3 +117,19 @@ print(transition(cases, growth=0.03)["outputs"])
 ```
 
 Coverage is the share of represented households meeting the target at their respective loss dates. Average the positive part of each income gap using household counts. Surplus in one household cannot offset another household's gap. Divide the same gap sum by the uncovered count for conditional severity (null if all covered). These are event-time comparisons across different dates, not a simultaneous funding requirement. The model does not predict when automation will occur or how long savings will last.
+
+## RE-007 • Wealth distribution
+
+Compare gross robot investment balances in real SEK at one common month. RE-006 observes households at potentially different dates, so this experiment uses RE-005 directly. No displacement, debt, withdrawals or other assets enter this cross-section. Positive balances count as ownership, however small.
+
+| Households | Initial SEK each | Equal monthly SEK | Concentrated monthly SEK |
+|---:|---:|---:|---:|
+| 10 | 0 | 2,000 | 100 |
+| 80 | 100,000 | 2,000 | 500 |
+| 10 | 200,000 | 2,000 | 15,900 |
+
+The top group contributes 79.5% of new savings in the concentrated case. This is an imposed stress scenario. The comparison does not estimate feasible household budgets or population inequality. Neither portfolio receives preferential returns. Compare month zero and later months with the same profiles.
+
+For custom cross-sections, call distribution([(count, holdings_per_household), ...]) in wealth.py. Use positive integer counts totalling at most 10^12 and finite nonnegative balances up to 10^300. Tied balances form one group. Sort from lowest to highest. Lorenz points give cumulative population and wealth fractions, with linear interpolation inside groups. Allocate proportional mass at percentile boundaries, including when a group crosses the cutoff.
+
+The population Gini equals one minus twice the trapezoidal area under the Lorenz curve, without a sample correction. The median averages the two central ranks for even populations. If total wealth is zero, shares of wealth, Lorenz coordinates and Gini are undefined (null). Participation, mean and median remain zero. The chart always uses the default experiment.
