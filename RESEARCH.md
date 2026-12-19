@@ -14,7 +14,7 @@ This is a steady-state budget before taxes, financing and capital opportunity co
 
 ## Model sequence
 
-RE-001 through RE-014 have initial executable models. Each module must publish inputs, units, timing, outputs and a falsifiable comparison.
+RE-001 through RE-015 have initial executable models. Each module must publish inputs, units, timing, outputs and a falsifiable comparison.
 
 | ID | Question | Test or output |
 |---|---|---|
@@ -32,6 +32,7 @@ RE-001 through RE-014 have initial executable models. Each module must publish i
 | RE-012 | Can a lower-cost lessor enter and win contracts? | Test customer switching, launch value and the budget for replacement cohorts |
 | RE-013 | Does price defence preserve economic profit? | Decompose annual margin losses into price cuts and lost contracts across staggered renewals |
 | RE-014 | Can fleet scale offset expensive capital? | Compare hourly floors, surplus and full service under limited demand and staffing steps |
+| RE-015 | Can old hardware recover its purchase cost after a technology shock? | Compare monthly exit values and contract lengths under cheaper and faster successors |
 
 ## Connecting bargaining power to household wealth
 
@@ -350,3 +351,49 @@ At the defaults these terms are +$0.3887, −$0.2760, −$0.3750, $0 and +$0.219
 Whole-number bounds are 1–20,000 robots for reference and search limit, selected size within the search, 1–20,000 robots per team, a discount threshold of 0–20,000, 1–8,760 hours per robot, 0–10^12 annual demand hours and 1–100 years of life. Rates lie in [0,1] and the discount lies in [0,1). Dollar inputs are nonnegative up to 10^12 with installed list price at least $1. Decimal inputs use rational denominators up to 10^12. The reference fleet can lie outside the search. All rankings apply only to the searched sizes.
 
 The discount, staffing rule, sales ceiling and shared expenses are hypotheses. No endogenous demand, geographic frictions, variable wear, queues, downtime correlation or gradual fleet expansion is modelled. Empirical work would need matched quotes by order size, service staffing and paid utilisation by location. The output cannot establish a lasting competitive advantage.
+
+## RE-015 • Hardware deflation and asset obsolescence
+
+### Scope and timing
+
+An owner pays K at month zero. One robot can work for M = 12 × life months. The market learns of a more efficient machine immediately after the operating payment for month S. Shock month zero means immediately after purchase. The original owner must honour a fixed-price service agreement through month L measured from purchase. Before the shock, even an unprotected owner receives the original hourly price. The first permitted sale is after month R = max(S,L). The first repriced operating receipt would arrive one month later. No original robot is purchased a second time. The successor supplies a competitive cost benchmark. Replacement investment and redeployment are outside this model.
+
+### Price transmission
+
+Measure accepted work in units equal to one hour of the original machine's output. Let h be annual hours divided by 12, g the successor's productivity multiple and r the annual effective real required return. Use month-end discount factors D(t) = (1+r)^(−t/12) and A(m) = sum of D(t) from t = 1 to m, with A(0) = 0. At zero interest A(m) = m. Purchases are up front and all operating receipts and spending settle monthly. Monthly receipts arrive earlier than in RE-011's annual model, so the implied floor differs.
+
+- Original floor U = (K/A(M) + fixed/12)/h.
+- Successor floor V = (new_cost/A(M) + new_fixed/12)/(g·h).
+- Market rate after release P₁ = P₀ · [1 − pass_through · max(0, 1 − V/U)].
+
+Both cost benchmarks assume a complete new operating life, identical funding terms and zero terminal value. The price rule transfers a fraction of the proportional decline in cost per unit of work. It caps the price at P₀ when the new machine costs more per unit. Full transmission retains the original price-to-cost ratio. The model assumes enough demand to use the extra output. The original machine still supplies h units per month. Quantity losses, changing risk premiums and competitive repricing strategies would require separate scenarios.
+
+### Sale, continuation and capital recovery
+
+Define monthly operating cash C₀ = h·P₀ − fixed/12 and C₁ = h·P₁ − fixed/12. At shock month S the owner receives a hypothetical net resale quote B. The quote declines linearly to zero at retirement. At any permitted exit m < M, sale proceeds are B·(M−m)/(M−S). At M proceeds are zero, including when S = M. Sale and final operating cash occur at the same date. A zero quote permits costless retirement. Resale assumptions are independent of successor costs.
+
+For a contract of length L and exit m from R through M, purchase-date net present value is
+
+```text
+NPV(L,m) = −K + C₀ A(R) + C₁ [A(m) − A(R)] + sale(m) D(m).
+```
+
+The algorithm scans exit dates backwards. For each release date the relative value of two later exits depends only on cash after release. Retain the best later exit unless immediate sale improves NPV by more than 10^−18 USD. Equal values favour longer service. Compare the selected path with forced operation through M and with an unchanged price through M and zero resale. The loss versus that baseline includes any resale benefit and may be negative. Dividing this loss by D(S) expresses the change in remaining value at the shock date since all prior cash flows coincide. This measures a change in discounted cash flows. Accounting impairment and market resale quotes require separate evidence.
+
+Net cash sums all operating cash and sale proceeds less K without discounting. Capital recovery requires nonnegative net cash on the NPV-maximising path. The return hurdle requires nonnegative NPV. Values within 10^−18 USD of zero are treated as zero for these decisions. No depreciation or reserve is deducted again. The ledger reports the purchase as a positive outlay to subtract. The complete sweep reports the earliest qualifying lock length for each test, or null if none qualifies. These lengths are contract choices at purchase. A value of zero means no protection is needed. Earlier sale options can make longer locks costly, so the model checks each length independently.
+
+### Sensitivity and interpretation
+
+| Combined shock, months protected | Exit month | Sale proceeds | Net cash | NPV |
+|---:|---:|---:|---:|---:|
+| 0 | 18 | $3,500 | −$9,975 | −$11,989 |
+| 24 | 24 | $2,800 | −$3,500 | −$6,659 |
+| 28 | 28 | $2,333 | +$817 | −$3,230 |
+| 31 | 31 | $1,983 | +$4,054 | −$720 |
+| 32 | 32 | $1,867 | +$5,133 | +$105 |
+| 36 | 36 | $1,400 | +$9,450 | +$3,346 |
+| 48 | 48 | $0 | +$22,400 | +$12,537 |
+
+At 50% pass-through the market rate is $3.92 per unit. With no price protection the old machine operates through month 48 and misses the hurdle by $1,876 in present value. A 22-month lock meets the hurdle under this scenario. The comparison holds the contracted price and volume fixed across durations. A longer contract may require a concession or expose the owner to default. These thresholds have no universal interpretation.
+
+Use whole years from 1 to 50, whole hours from 1 to 8,760 per year, and whole shock and lock dates from 0 to M. Annual discount rates and pass-through are fractions in [0,1]. Installed costs and productivity range from 1 to 10^12, other monetary inputs from 0 to 10^12. Calculations use 50-digit decimal arithmetic before JSON conversion. All assumptions are synthetic and deterministic. Calibration would require evidence on billed output, rental repricing, contract enforcement, successor costs and actual resale offers by age.

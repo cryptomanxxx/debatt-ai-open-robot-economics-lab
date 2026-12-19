@@ -14,7 +14,7 @@ python robot.py
 python robot.py --hours 3600 --life 2 --fee 1
 ```
 
-Inputs are **synthetic**. RE-001 through RE-004 use constant USD per machine. RE-005 through RE-007 use constant SEK per household. RE-008 and RE-009 aggregate monthly flows. RE-010 uses annual real SEK flows and physical stocks. RE-011 uses real USD per robot. RE-012 and RE-013 aggregate real USD across lease contracts. RE-014 prices fleet designs in annual real USD and USD per billed hour. The JSON includes assumptions and unrounded model outputs. Record the command, Python version and commit with every result.
+Inputs are **synthetic**. RE-001 through RE-004 use constant USD per machine. RE-005 through RE-007 use constant SEK per household. RE-008 and RE-009 aggregate monthly flows. RE-010 uses annual real SEK flows and physical stocks. RE-011 uses real USD per robot. RE-012 and RE-013 aggregate real USD across lease contracts. RE-014 prices fleet designs in annual real USD and USD per billed hour. RE-015 tracks monthly cash flows in real USD per robot. The JSON includes assumptions and unrounded model outputs. Record the command, Python version and commit with every result.
 
 | Annual billed hours | Life in years | Extra platform fee per hour | Annual surplus after renewal | Break-even hourly price |
 |---:|---:|---:|---:|---:|
@@ -27,7 +27,7 @@ At fixed output a dollar of extra fees transfers $3,600 a year from the fleet to
 
 [Research programme and accounting assumptions](RESEARCH.md) · [MIT license](LICENSE)
 
-The website covers RE-001 through RE-010. Run RE-011 through RE-014 locally with Python. Empirical calibration remains open.
+The website covers RE-001 through RE-010. Run RE-011 through RE-015 locally with Python. Empirical calibration remains open.
 
 ## RE-002 • Hardware vs software
 
@@ -343,3 +343,31 @@ python scale.py --price 4.40
 ```
 
 [Cost breakdown and assumptions](RESEARCH.md#re-014--economies-of-scale-in-robot-fleets) · [Python](scale.py) · [Tests](test_scale.py)
+
+## RE-015 • Hardware deflation and asset obsolescence
+
+What happens to a $35,000 robot when a $12,000 successor delivers twice the output after month 18? The original robot bills 300 hours per month at $6 per hour. Both generations cost $7,250 per year to operate and last four years. In this synthetic stress test the entire percentage reduction in level cost per unit of work passes through to unprotected rental prices.
+
+| Successor at month 18 | New market price per original hour | Best exit month | Net cash after purchase | Net present value at 10% |
+|---|---:|---:|---:|---:|
+| Unchanged | $6.00 | 48 | +$22,400 | +$12,537 |
+| $12,000, same output | $3.66 | 48 | +$1,355 | −$3,630 |
+| $35,000, double output | $3.00 | 48 | −$4,600 | −$8,205 |
+| $12,000, double output | $1.83 | 18 | −$9,975 | −$11,989 |
+
+**Operating and investment decisions can diverge.** Doubling output alone leaves the old robot generating about $296 per month. Continuing is preferable to the assumed resale offers even though the investment falls short. In the combined shock, monthly operating cash falls to −$55. Taking the $3,500 sale offer at month 18 improves net present value by $4,299 relative to continued operation through month 48.
+
+**Contract protection.** The shortest original-price contract that recovers the purchase in undiscounted cash lasts 28 months. Reaching the 10% real required return takes 32 months. With no resale proceeds the thresholds rise to 30 and 34 months. Durations start at purchase. The calculation assumes the customer honours the original price and volume, with no discount for a longer commitment.
+
+```sh
+python obsolescence.py --new-cost 35000 --productivity 1
+python obsolescence.py --productivity 1
+python obsolescence.py --new-cost 35000
+python obsolescence.py
+python obsolescence.py --locked 28
+python obsolescence.py --locked 32
+python obsolescence.py --resale 0
+python obsolescence.py --pass-through 0.5
+```
+
+The JSON contains a monthly ledger and every possible whole-month contract duration. [Valuation and assumptions](RESEARCH.md#re-015--hardware-deflation-and-asset-obsolescence) · [Python](obsolescence.py) · [Tests](test_obsolescence.py)
