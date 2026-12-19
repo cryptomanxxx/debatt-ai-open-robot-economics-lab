@@ -14,7 +14,7 @@ This is a steady-state budget before taxes, financing and capital opportunity co
 
 ## Model sequence
 
-RE-001 through RE-003 are implemented. Each future module must publish inputs, units, timing, outputs and a falsifiable comparison.
+RE-001 through RE-004 are implemented. Each future module must publish inputs, units, timing, outputs and a falsifiable comparison.
 
 | ID | Question | Test or output |
 |---|---|---|
@@ -64,3 +64,17 @@ For positive assisted hours and M ≥ C, the weighted Nash solution pays the inc
 With a $2,000 bid and equal weights, each additional dollar of switching cost raises the incumbent payment by $0.50 until switching costs reach $1,600. No switch occurs in this range. The cost affects bargaining through a weaker alternative. Adding a higher bid changes nothing.
 
 This is a conditional comparison. Bid counts do not estimate market concentration. Offers, bargaining weights and output are exogenous. Multi-year contracts, hidden quality differences, sunk integration costs and strategic entry require separate evidence.
+
+## RE-004 • Fleet diversification
+
+The unit of analysis is a pooled one-year fleet budget in constant USD. Hold RE-001 defaults fixed except for useful life. Run with N robots split into G equal groups (1–200 groups dividing N, up to 1,000,000 robots). A group represents a shared dependency such as a software release. Outages are perfectly correlated within a group and independent across groups. Group count is a scenario assumption, not a count of brands.
+
+Let K follow a binomial distribution with G trials and group outage probability p (--outage). Affected machines lose fraction L (--loss) of normal billed hours. Independently, the entire fleet draws a useful life of two years with probability q (--obsolete), otherwise four. This is a stress on the annual renewal budget, with no additional write-off. A shorter life alone makes this baseline unprofitable.
+
+For each life state and k from 0 to G, compute per-machine surplus S = RE-001 surplus at that life − 21,600 × L × k/G. Weight by the binomial mass and state probability. The code uses rational arithmetic for the deficit test and rounds to floating point for JSON. No sampling seed is needed.
+
+- Shortfall probability = P(S < 0). Exact break-even counts as funded.
+- Expected gap per robot = E[max(0, −S)] after pooling, averaged over all years including funded outcomes. Multiply by N for the fleet gap.
+- Expected surplus per robot = 5,600 − 21,600 × L × p − 8,750 × q.
+
+Pooling leaves the mean unchanged. With default assumptions the common two-year state puts a 5% floor under shortfall probability. The gap measures uncovered operating and renewal costs, not default probability or investor loss. No emergency reserves, debt, variable costs, contractual compensation, unequal weights or multi-year replacement timing are modelled. Real calibration would require joint downtime records, revenue lost per incident and observed retirement cohorts.
