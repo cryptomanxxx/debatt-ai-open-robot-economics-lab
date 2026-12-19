@@ -14,7 +14,7 @@ This is a steady-state budget before taxes, financing and capital opportunity co
 
 ## Model sequence
 
-RE-001 and RE-002 are implemented. Each future module must publish inputs, units, timing, outputs and a falsifiable comparison.
+RE-001 through RE-003 are implemented. Each future module must publish inputs, units, timing, outputs and a falsifiable comparison.
 
 | ID | Question | Test or output |
 |---|---|---|
@@ -52,3 +52,15 @@ Let H and A denote baseline and assisted annual billed hours, p customer revenue
 For A > 0, the platform needs at least C/A and the fleet can accept at most p(A − H)/A to preserve its baseline surplus. When the lower bound exceeds the upper, no nonnegative hourly fee satisfies both parties. A negative upper bound signals the fleet would need compensation. At zero assisted hours both bounds are undefined (JSON null). Preserving baseline surplus does not ensure solvency.
 
 The default interval runs from 3/7 to 6/7 USD per hour. Equal bargaining power is not assumed. Observed fees outside the interval could motivate testing switching costs or contractual commitments in RE-003. To estimate causal gains, compare matched shifts with similar demand, record rejected work and measure additional staffing, energy, downtime and replacement costs.
+
+## RE-003 • Market power
+
+One annual decision, in constant USD per machine. RE-002 supplies gross incremental revenue G before software payments. All platforms deliver the same assisted hours and quality. Assume the fleet can return to unassisted production at no cost. The incumbent avoids its entire incremental delivery cost C if rejected.
+
+The customer can instead take the cheapest binding annual rival bid plus switching expense S. Its maximum incumbent payment M equals the smaller of G and that all-in rival cost, or G alone without rivals. If M is negative even free service would be unattractive. Disagreement yields the fleet max(0, G − M) relative to operating unassisted and the incumbent zero.
+
+For positive assisted hours and M ≥ C, the weighted Nash solution pays the incumbent C + w(M − C). This splits gains above disagreement, with incumbent weight w in [0, 1]. At the endpoints one side takes all incremental gains. Ties favour the incumbent, then unassisted production. Otherwise take the best fallback. A rejected incumbent has no quoted settlement. Rival profit is unknown because its costs are unobserved.
+
+With a $2,000 bid and equal weights, each additional dollar of switching cost raises the incumbent payment by $0.50 until switching costs reach $1,600. No switch occurs in this range. The cost affects bargaining through a weaker alternative. Adding a higher bid changes nothing.
+
+This is a conditional comparison. Bid counts do not estimate market concentration. Offers, bargaining weights and output are exogenous. Multi-year contracts, hidden quality differences, sunk integration costs and strategic entry require separate evidence.
