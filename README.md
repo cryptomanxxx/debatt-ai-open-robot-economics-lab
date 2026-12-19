@@ -12,7 +12,7 @@ python robot.py
 python robot.py --hours 3600 --life 2 --fee 1
 ```
 
-Inputs are **synthetic**. RE-001 through RE-004 use constant USD per machine. RE-005 and RE-006 use constant SEK per household. The JSON includes assumptions and unrounded model outputs. Record the command, Python version and commit with every result.
+Inputs are **synthetic**. RE-001 through RE-004 use constant USD per machine. RE-005 through RE-007 use constant SEK per household. The JSON includes assumptions and unrounded model outputs. Record the command, Python version and commit with every result.
 
 | Annual billed hours | Life in years | Extra platform fee per hour | Annual surplus after renewal | Break-even hourly price |
 |---:|---:|---:|---:|---:|
@@ -127,3 +127,28 @@ python transition.py --start 240
 | 20, 25, 30 | 8/15 | 6,103 | 13,078 |
 
 These are 15 equally weighted synthetic cases per run. They do not estimate population shares. The remaining uncovered group can have a larger average gap when households with the smallest gaps leave it. [Profiles, weights and assumptions](RESEARCH.md#re-006--automation-transition)
+
+## RE-007 • Wealth distribution
+
+Can participation rise while robot capital becomes more concentrated? Hold the monthly savings budget at SEK 200,000 across 100 synthetic households. Compare two allocations at the same 15-year horizon and 7% annual real total return.
+
+| Measure | Initial | Equal saving | Concentrated saving |
+|---|---:|---:|---:|
+| Households with positive holdings | 90% | 100% | 100% |
+| Gini coefficient | 0.180 | 0.055 | 0.548 |
+| Top 10% share | 20.0% | 13.1% | 61.2% |
+| Bottom 50% share | 40.0% | 46.9% | 19.6% |
+| Median SEK | 100,000 | 898,113 | 431,456 |
+| Mean SEK | 100,000 | 898,113 | 898,113 |
+
+![Lorenz curves for initial, equal and concentrated savings scenarios](lorenz.svg)
+
+The dashed diagonal represents perfect equality. Both scenarios imply the same total capital. How much each household can invest determines the divergence in this experiment.
+
+```sh
+python wealth.py
+python wealth.py --month 360 --growth 0.03
+python lorenz.py > lorenz.svg
+```
+
+[Distribution methods and assumptions](RESEARCH.md#re-007--wealth-distribution)
