@@ -14,7 +14,7 @@ This is a steady-state budget before taxes, financing and capital opportunity co
 
 ## Model sequence
 
-RE-001 through RE-010 have initial executable models. Each module must publish inputs, units, timing, outputs and a falsifiable comparison.
+RE-001 through RE-011 have initial executable models. Each module must publish inputs, units, timing, outputs and a falsifiable comparison.
 
 | ID | Question | Test or output |
 |---|---|---|
@@ -28,6 +28,7 @@ RE-001 through RE-010 have initial executable models. Each module must publish i
 | RE-008 | How does spending feed back into orders? | Consumption by income source and demand elasticity |
 | RE-009 | Which ownership rules broaden access? | Compare voluntary saving, worker stakes and citizen funds at equal funding |
 | RE-010 | Can the combined economy sustain demand? | Reconcile household and firm stocks and flows each period |
+| RE-011 | Can more billed hours offset a higher cost of capital? | Compare hourly lease floors and minimum hours with fixed or negotiable software fees |
 
 ## Connecting bargaining power to household wealth
 
@@ -194,3 +195,35 @@ RE-001 economics and renewal motivate the viability check and capacity replaceme
 The share-grant scenario mechanically shifts ownership over thirty years: 10% of remaining top claims transferred annually leaves 2.6% with that group. The transfer and grant policies disregard implementation costs, taxes, political constraints and endogenous responses by suppliers. A comparison of year-30 sales alone cannot rank welfare, predict unemployment or estimate sustainable returns. The model omits scarce manufacturing inputs, software delivery costs, trade, other investments, fixed maintenance and price competition. Results are especially sensitive to the saving and spending rules, initial cash, productivity and the fixed-price assumption. No empirical calibration is claimed.
 
 Parameter limits (years 1–60, hardware decline 0–30%, productivity growth 0–20%, life 1–10 years, software rent 0–200 SEK/hour, adoption and other fractions 0–1) are numerical scenario bounds. An outage year of zero disables the disruption. All runs are deterministic and require no sampling seed.
+
+## RE-011 • Cost of capital and robot leasing
+
+### Controlled comparison
+
+Two lessors offer equivalent accepted work. The rival sets a benchmark equal to its own level hourly cost. Hold equipment, service quality, life, resale and annual operating spending fixed. Change each lessor's required return and billed hours independently. An incremental platform fee applies only to the focal lessor. More hours assume both customer demand and physical availability. Neither follows automatically from installing software.
+
+All flows use constant USD per machine before taxes. The annual rates are assumed effective real opportunity costs of capital for the whole project. Financing structure, loan payments, investor distributions and accounting profit lie outside the model. The two rates illustrate a hypothetical difference and have no association with specific institutions.
+
+### Level annual payments
+
+Pay installed cost K at date zero. Receive identical net operating cash flows at each year-end for n years and net resale S at the end of year n. A level annual capital charge A makes discounted receipts including resale equal K.
+
+- For r > 0, A(r) = [K(1+r)^n − S] r / [(1+r)^n − 1].
+- At r = 0, A(0) = (K − S)/n.
+- Annual cost B = A(r) + F, where F is fixed operating spending including basic software. A replaces the RE-001 renewal provision. Adding depreciation, principal or interest again would double count capital.
+- The rival price P = [A(rival rate) + F] / rival hours. The focal floor equals B/H + f for H annual billed hours and incremental fee f per billed hour.
+
+When r and S are zero, the focal floor reproduces RE-001 for the same hours and fee. The tests also discount the implied annual receipts and terminal resale independently.
+
+### Two distinct contracts
+
+1. **Given fee.** At price P the focal lessor has annual economic margin (P − f)H − B. If P > f, the exact threshold is B/(P − f). Round up once for whole hours. If P ≤ f, the threshold and extra hours are null. A finite threshold above the focal capacity is reported even though it cannot be reached. A zero fee represents a baseline with no additional platform payment.
+2. **Negotiable fee.** Assume an additional platform can deliver H hours for annual cost C, with zero required surplus above C. The platform needs at least C/H. The lessor can afford at most P − B/H, which may be negative. A nonnegative mutually viable fee exists exactly when PH ≥ B + C. Thus the joint minimum is the ceiling of (B + C)/P, independent of the quoted fee. The platform payment is an internal transfer. This second calculation uses the RE-002 cost assumption and does not determine the negotiated price.
+
+At 4,200 hours the RE-002 $0.60 fee generates $720 above the platform's $1,800 cost. At the RE-011 rival price and 10% focal return, the lessor falls short by $1,103.97. Combined, they lack $383.97. This explains how the same service that creates gains at the RE-002 price can fail to cover both parties' requirements at a competing price.
+
+### Domain and interpretation
+
+Use whole years (1–100), whole annual hours (1–8,760), and a focal capacity limit at least as large as focal hours and at most 8,760. Rates range from 0 to 1. Dollar inputs range from 0 to 10^12, installed cost is positive, resale cannot exceed cost and full resale requires positive fixed spending to keep price floors positive. These are scenario bounds. The calculation uses decimal representations of parsed inputs as rational numbers before rounding up. JSON reports fractional outputs as floating-point values.
+
+The comparison measures the price advantage conditional on the supplied rates. It cannot establish how quickly a new lessor enters, whether a customer receives the full saving, or whether excess returns disappear over time. Changes in wear, idle demand, credit losses, contract duration, switching costs and quality could change the result. Testing market entry would require observations of competing quotes, comparable terms, realised utilisation, residual proceeds and risk-adjusted financing costs over time.

@@ -14,7 +14,7 @@ python robot.py
 python robot.py --hours 3600 --life 2 --fee 1
 ```
 
-Inputs are **synthetic**. RE-001 through RE-004 use constant USD per machine. RE-005 through RE-007 use constant SEK per household. RE-008 and RE-009 aggregate monthly flows. RE-010 uses annual real SEK flows and physical stocks. The JSON includes assumptions and unrounded model outputs. Record the command, Python version and commit with every result.
+Inputs are **synthetic**. RE-001 through RE-004 use constant USD per machine. RE-005 through RE-007 use constant SEK per household. RE-008 and RE-009 aggregate monthly flows. RE-010 uses annual real SEK flows and physical stocks. RE-011 uses real USD per robot. The JSON includes assumptions and unrounded model outputs. Record the command, Python version and commit with every result.
 
 | Annual billed hours | Life in years | Extra platform fee per hour | Annual surplus after renewal | Break-even hourly price |
 |---:|---:|---:|---:|---:|
@@ -27,7 +27,7 @@ At fixed output a dollar of extra fees transfers $3,600 a year from the fleet to
 
 [Research programme and accounting assumptions](RESEARCH.md) · [MIT license](LICENSE)
 
-The first release is a command-line experiment. Interactive models and empirical calibration are planned.
+The website covers RE-001 through RE-010. Run RE-011 locally with Python. Empirical calibration remains open.
 
 ## RE-002 • Hardware vs software
 
@@ -222,3 +222,29 @@ python economy.py --outage-year 10 --outage-loss 1
 These are synthetic conditional scenarios. Annual grants transfer 10% of the top group's remaining enterprise claims to the worker group; the cash transfer redirects 80% of dividends into equal payments per household. Those are deliberately large changes. They are imposed without compensation and are not policy recommendations. All runs start with SEK 50 million of money, no robot capital and identical household groups. The table shows one endpoint, not accumulated welfare.
 
 [Timing, accounts and limitations](RESEARCH.md#re-010--integrated-economy)
+
+## RE-011 • Cost of capital and robot leasing
+
+How many billed hours let one lessor match a rival's minimum sustainable hourly price? Both install a $35,000 machine for four years with zero resale and spend $7,250 per year on operations. The rival bills 3,600 hours at a 4% real required return. Its level price is $4.692264 per hour. These assumptions are synthetic.
+
+| Focal real required return | Floor at 3,600 h, no extra fee ($/h) | Minimum h, no extra fee | Minimum h, $0.60/h fee | Minimum h, negotiable fee covering $1,800/yr platform cost |
+|---:|---:|---:|---:|---:|
+| 4% | 4.6923 | 3,600 | 4,128 | 3,984 |
+| 6% | 4.8196 | 3,698 | 4,240 | 4,082 |
+| 8% | 4.9492 | 3,798 | 4,354 | 4,181 |
+| 10% | 5.0810 | 3,899 | 4,470 | 4,282 |
+| 12% | 5.2148 | 4,001 | 4,588 | 4,385 |
+| 16% | 5.4884 | 4,211 | 4,829 | 4,595 |
+
+```sh
+python leasing.py
+python leasing.py --hours 3900
+python leasing.py --hours 4200 --fee 0.60 --capacity 4400
+python leasing.py --rate 0.08 --rival-rate 0.04 --resale 5000
+```
+
+For each row, set `--rate` to the decimal return and run with `--fee 0` and `--fee 0.60`. Read `minimum_whole_hours` for the specified fee. The separate `joint_minimum_whole_hours` column allows renegotiation. It counts the platform's delivery cost once.
+
+At 10% and 3,900 hours, only $8.35 per year remains at the rival's floor before any extra fee. At 4,200 hours the lessor could afford $0.3372/h while the platform needs $0.4286/h to cover its costs. With 4,400 available hours the two can find a mutually viable fee if enough hours sell. A fixed $0.60/h contract still misses the target.
+
+[Pricing equations, assumptions and limits](RESEARCH.md#re-011--cost-of-capital-and-robot-leasing) · [Python](leasing.py) · [Tests](test_leasing.py)
