@@ -83,3 +83,18 @@ class EconomyTests(unittest.TestCase):
                        dict(outage_year=31), dict(outage_loss=1.1)):
             with self.assertRaises(ValueError):
                 simulate(**kwargs)
+
+    def test_fractional_cli_parameters(self):
+        import json
+        import subprocess
+        import sys
+        from pathlib import Path
+
+        result = subprocess.run(
+            [sys.executable, str(Path(__file__).with_name("economy.py")),
+             "--years", "2", "--share-grant", "0.1", "--cash-transfer", "0.8",
+             "--platform-fee", "20.5", "--life", "3.5", "--outage-year", "2"],
+            check=True, capture_output=True, text=True)
+        data = json.loads(result.stdout)
+        self.assertEqual(data, simulate(years=2, share_grant=.1, cash_transfer=.8,
+                                        platform_fee=20.5, life=3.5, outage_year=2))

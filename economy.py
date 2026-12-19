@@ -112,7 +112,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for key, default in simulate()["assumptions"].items():
         parser.add_argument("--" + key.replace("_", "-"), default=default,
-                            type=type(default), help=f"default {default}")
+                            type=int if key in ("years", "outage_year") else float,
+                            help=f"default {default}")
     try:
         print(json.dumps(simulate(**vars(parser.parse_args())), indent=2, allow_nan=False))
     except ValueError as exc:
