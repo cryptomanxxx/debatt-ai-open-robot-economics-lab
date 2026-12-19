@@ -14,7 +14,7 @@ python robot.py
 python robot.py --hours 3600 --life 2 --fee 1
 ```
 
-Inputs are **synthetic**. RE-001 through RE-004 use constant USD per machine. RE-005 through RE-007 use constant SEK per household. RE-008 and RE-009 aggregate monthly flows. RE-010 uses annual real SEK flows and physical stocks. RE-011 uses real USD per robot. RE-012 and RE-013 aggregate real USD across lease contracts. The JSON includes assumptions and unrounded model outputs. Record the command, Python version and commit with every result.
+Inputs are **synthetic**. RE-001 through RE-004 use constant USD per machine. RE-005 through RE-007 use constant SEK per household. RE-008 and RE-009 aggregate monthly flows. RE-010 uses annual real SEK flows and physical stocks. RE-011 uses real USD per robot. RE-012 and RE-013 aggregate real USD across lease contracts. RE-014 prices fleet designs in annual real USD and USD per billed hour. The JSON includes assumptions and unrounded model outputs. Record the command, Python version and commit with every result.
 
 | Annual billed hours | Life in years | Extra platform fee per hour | Annual surplus after renewal | Break-even hourly price |
 |---:|---:|---:|---:|---:|
@@ -27,7 +27,7 @@ At fixed output a dollar of extra fees transfers $3,600 a year from the fleet to
 
 [Research programme and accounting assumptions](RESEARCH.md) · [MIT license](LICENSE)
 
-The website covers RE-001 through RE-010. Run RE-011 through RE-013 locally with Python. Empirical calibration remains open.
+The website covers RE-001 through RE-010. Run RE-011 through RE-014 locally with Python. Empirical calibration remains open.
 
 ## RE-002 • Hardware vs software
 
@@ -313,3 +313,33 @@ python competition.py --markup 0
 With free switching, a full match blocks a fixed opening bid (`--hold-bid`). With updated offers the entrant wins its first contracts in year two and reaches 60% in year five. The incumbent's cost floor limits further price cuts. This result depends on the specified bidding rules.
 
 [Model and accounting](RESEARCH.md#re-013--price-competition-and-margin-compression) · [Python](competition.py) · [Tests](test_competition.py)
+
+## RE-014 • Economies of scale in robot fleets
+
+Can a large lessor with a 10% cost of capital beat a 100-robot rival at 4%? Compare independent fleet designs with up to 3.43 million billed hours available annually. The first 100 units cost $35,000 each. Subsequent units receive a 10% discount. Each block of 100 robots needs a service team. All inputs are synthetic.
+
+| Fleet size | Hourly cost | Annual surplus at $5/h | Unserved hours | Interpretation |
+|---:|---:|---:|---:|---|
+| 100 | $5.0810 | −$29,148 | 3,070,000 | RE-011 base cost |
+| 900 | $4.4380 | $1,820,988 | 190,000 | Lowest cost per billed hour |
+| 952 | $4.4441 | $1,905,247 | 2,800 | Highest annual surplus |
+| 953 | $4.4448 | $1,904,309 | 0 | Cheapest fleet serving all demand |
+| 1,000 | $4.6495 | $1,202,255 | 0 | Idle capacity raises unit cost |
+
+The 953rd robot bills only 2,800 hours. Its $14,000 revenue falls about $937 short of its annual cost. Requiring full service changes the preferred size.
+
+**Financing and scale.** Sizes 249–1,004 match or beat the smaller rival's $4.6923/h floor. At 1,000 robots the 10% lessor needs 3,398,732 billed hours to match it. Lower demand to 3.30 million and the selected fleet costs $4.8327/h. Remove procurement discounts at the original demand and no size from 1 to 2,000 matches the benchmark. A 4% rival with the same 1,000 units and the same discounts could charge $4.2782/h. The smaller rival can supply only 360,000 hours, so compare hourly prices separately from service coverage.
+
+```sh
+python scale.py
+python scale.py --robots 100
+python scale.py --robots 900
+python scale.py --robots 952
+python scale.py --robots 953
+python scale.py --demand 3300000
+python scale.py --discount 0
+python scale.py --rate 0.04
+python scale.py --price 4.40
+```
+
+[Cost breakdown and assumptions](RESEARCH.md#re-014--economies-of-scale-in-robot-fleets) · [Python](scale.py) · [Tests](test_scale.py)
