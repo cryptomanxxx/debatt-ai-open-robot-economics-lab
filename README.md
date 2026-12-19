@@ -12,7 +12,7 @@ python robot.py
 python robot.py --hours 3600 --life 2 --fee 1
 ```
 
-Inputs are **synthetic**. RE-001 through RE-004 use constant USD per machine. RE-005 through RE-007 use constant SEK per household. RE-008 and RE-009 aggregate monthly flows across the synthetic economy. The JSON includes assumptions and unrounded model outputs. Record the command, Python version and commit with every result.
+Inputs are **synthetic**. RE-001 through RE-004 use constant USD per machine. RE-005 through RE-007 use constant SEK per household. RE-008 and RE-009 aggregate monthly flows. RE-010 uses annual real SEK flows and physical stocks. The JSON includes assumptions and unrounded model outputs. Record the command, Python version and commit with every result.
 
 | Annual billed hours | Life in years | Extra platform fee per hour | Annual surplus after renewal | Break-even hourly price |
 |---:|---:|---:|---:|---:|
@@ -195,3 +195,28 @@ python policy.py --top-mpc 0.9
 ```
 
 [Policy assumptions and funding identity](RESEARCH.md#re-009--equal-budget-policy-comparison)
+
+## RE-010 • Integrated robot economy
+
+Run a 30-year closed-economy experiment. Purchases, wages, service income, software rent, dividends and manufacturing income determine the next year's household spending. The enterprise buys robot capacity using cash and retires a fraction of its fleet each year.
+
+```sh
+python economy.py --adoption 0
+python economy.py
+python economy.py --share-grant 0.1
+python economy.py --cash-transfer 0.8
+python economy.py --share-grant 0.1 --cash-transfer 0.8
+python economy.py --outage-year 10 --outage-loss 1
+```
+
+| Year 30 | Sales (M SEK/yr) | Robot hours | Production wages (M SEK/yr) | Lower-group income (M SEK/yr) | Wealth Gini |
+|---|---:|---:|---:|---:|---:|
+| No automation | 17.99 | 0 | 9.00 | 12.48 | 0.573 |
+| Private claims | 12.41 | 2,210 | 0.99 | 5.49 | 0.713 |
+| Share grants | 32.00 | 5,554 | 2.91 | 31.14 | 0.085 |
+| Cash transfer | 22.97 | 4,092 | 1.84 | 18.67 | 0.450 |
+| Hybrid | 29.69 | 5,260 | 2.45 | 27.29 | 0.161 |
+
+These are synthetic conditional scenarios. Annual grants transfer 10% of the top group's remaining enterprise claims to the worker group; the cash transfer redirects 80% of dividends into equal payments per household. Those are deliberately large changes. They are imposed without compensation and are not policy recommendations. All runs start with SEK 50 million of money, no robot capital and identical household groups. The table shows one endpoint, not accumulated welfare.
+
+[Timing, accounts and limitations](RESEARCH.md#re-010--integrated-economy)

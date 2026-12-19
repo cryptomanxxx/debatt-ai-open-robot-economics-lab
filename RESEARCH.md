@@ -14,7 +14,7 @@ This is a steady-state budget before taxes, financing and capital opportunity co
 
 ## Model sequence
 
-RE-001 through RE-009 are implemented. Each future module must publish inputs, units, timing, outputs and a falsifiable comparison.
+RE-001 through RE-010 have initial executable models. Each module must publish inputs, units, timing, outputs and a falsifiable comparison.
 
 | ID | Question | Test or output |
 |---|---|---|
@@ -165,3 +165,32 @@ For monthly cash C, equity allocation E and spending propensity m, immediate con
 All investments receive the same assumed 3% annual real total return via RE-005 end-of-month contributions. Returns are reinvested and do not augment the next distributable flow. Use RE-007 to measure only newly accumulated assets. The resulting Gini excludes prior balances. A high Gini can reflect deliberate targeting of displaced workers. It cannot rank welfare or measure total inequality.
 
 Run for 1–1,200 months with 1–90 displaced households and monthly budget from zero to 10^12 SEK. Growth follows RE-005. JSON per_household rows report monthly cash, equity, spending and saving plus terminal holdings for one household in each group. No liquidation, taxation, administrative costs, endogenous production, labour supply or price feedback is included. This accounting comparison cannot identify an optimal policy or prove a sustainable payout.
+
+## RE-010 • Integrated economy
+
+### Scope and timing
+
+An annual deterministic model with two internally homogeneous household cohorts (90 workers and 10 software rent recipients) and one consolidated production enterprise. All monetary values are constant SEK. Output is one composite consumption good at SEK 100 per accepted unit. There is no banking, debt, public sector, trade, inflation or general equilibrium. Households own the entire enterprise. Cash is held in three accounts: SEK 30m by the workers, SEK 10m by the top group and SEK 10m by the firm. Initial past incomes are SEK 30m and 5m. The initial top-group share of enterprise claims is the RE-007 concentrated top-decile share at year 15 (61.2%); this is an illustrative ownership parameter, not a transfer of those earlier SEK balance sheets.
+
+Each year proceeds in this order.
+
+1. Household orders are funded by opening cash. Each group spends at most its cash, using its propensity (defaults 90% and 50%) times last year's income plus a 10% draw on opening cash as its spending target. This is a reduced-form spending rule, with no simultaneous multiplier or credit.
+2. Robots serve demand first if their projected full unit cost is lower than human unit cost. Robot productive capacity is opening installed units × 3,600 hours × productivity. A specified outage year reduces effective capacity by the outage fraction. Humans supply residual orders up to 90 × 1,800 hours × 5 units/hour at SEK 250/hour. Production is sold up to capacity and planned purchases are rationed proportionally. There are no inventories. Receipts fund production wages and SEK 60/hour robot service income for workers. Incremental software rent defaults to SEK 20/hour, paid entirely to the top group as pure net income.
+3. Retire a fraction 1/life of the opening robot stock and depreciate the same fraction of its historical book value. No salvage. This is geometric retirement, unlike the straight-line single-machine budget in RE-001. Installed replacement cost starts at SEK 350,000 and falls 5% per year. Productivity starts at 20 units/hour and rises 3% per year for all surviving machines, including old ones. Thus firmware-like upgrades are assumed free. Current cost and productivity are used for next-period planning as well.
+4. Desired robot capacity equals current fulfilled orders divided by current robot annual output. Invest in the positive gap from surviving capacity at the adoption fraction (default 50%), subject to economic viability and cash. Investment is paid in full to workers as robot manufacturing income and capitalised on the firm's balance sheet. New units enter next year's production. This deliberately simplifies the capital goods sector. Manufacturing and service hours are not limited by the direct production labour constraint. When investment cannot finance replacement the fleet can shrink.
+5. The firm distributes up to positive accounting profit and remaining cash after investment. It may pay dividends despite a future renewal shortfall. No separate guaranteed reserve is included. Each year an optional grant transfers a fraction of the top group's existing claims to workers without compensation; the share is then used for distributions and valuation. An optional cash transfer diverts a fraction of dividends into equal payments per household. The remaining dividend follows ownership. These are imposed transfer rules, not voluntary equity purchases. They differ from RE-009's locked contributions.
+6. Household cash changes by received income minus consumption. Record book wealth as cash plus the pro-rata claim on firm cash and depreciated robot assets. RE-007 computes the Gini and top decile of the resulting wealth distribution, with re-ranking allowed. Top claim share always refers to the original ten-household cohort. Next period demand responds to new household income and cash.
+
+### Accounting checks
+
+The money stock F + H_worker + H_top is invariant. The firm's cash change equals sales less wages, service payments, rent, capex and dividends. Book capital changes by capex less depreciation. Firm accounting profit equals sales less production wages, service, rent and depreciation. Thus change in firm cash equals profit plus depreciation less investment and dividends. Household cash changes by all recognised receipts less fulfilled purchases. Total household wealth equals total money plus robot book value because households own the firm. Grants transfer claims but create no money. Cash transfers redistribute dividends once. Model output contains annual flows, stocks and the money identity residual. The tests verify each balance and the production and demand constraints over a parameter grid.
+
+### Relation to the research programme
+
+RE-001 economics and renewal motivate the viability check and capacity replacement. RE-002 and RE-003 motivate the adjustable software rent; negotiated fees are exogenous here and market power is not solved dynamically. RE-004 motivates the common outage scenario and adjustable retirement rate. RE-005/006 motivate the difference between cash-saving and labour income loss; no individual displacement dates or separately compounded financial portfolios enter this model. RE-007 supplies the initial claim share and inequality metrics. RE-008's spending mechanism becomes an annual feedback loop. RE-009 motivates the share and cash allocation experiments. This is an initial integrated prototype, not a literal coupling of all earlier model outputs.
+
+### Interpretation
+
+The share-grant scenario mechanically shifts ownership over thirty years: 10% of remaining top claims transferred annually leaves 2.6% with that group. The transfer and grant policies disregard implementation costs, taxes, political constraints and endogenous responses by suppliers. A comparison of year-30 sales alone cannot rank welfare, predict unemployment or estimate sustainable returns. The model omits scarce manufacturing inputs, software delivery costs, trade, other investments, fixed maintenance and price competition. Results are especially sensitive to the saving and spending rules, initial cash, productivity and the fixed-price assumption. No empirical calibration is claimed.
+
+Parameter limits (years 1–60, hardware decline 0–30%, productivity growth 0–20%, life 1–10 years, software rent 0–200 SEK/hour, adoption and other fractions 0–1) are numerical scenario bounds. An outage year of zero disables the disruption. All runs are deterministic and require no sampling seed.
