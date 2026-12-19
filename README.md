@@ -12,7 +12,7 @@ python robot.py
 python robot.py --hours 3600 --life 2 --fee 1
 ```
 
-Inputs are **synthetic**. RE-001 through RE-004 use constant USD per machine. RE-005 through RE-007 use constant SEK per household. RE-008 aggregates monthly flows across the synthetic economy. The JSON includes assumptions and unrounded model outputs. Record the command, Python version and commit with every result.
+Inputs are **synthetic**. RE-001 through RE-004 use constant USD per machine. RE-005 through RE-007 use constant SEK per household. RE-008 and RE-009 aggregate monthly flows across the synthetic economy. The JSON includes assumptions and unrounded model outputs. Record the command, Python version and commit with every result.
 
 | Annual billed hours | Life in years | Extra platform fee per hour | Annual surplus after renewal | Break-even hourly price |
 |---:|---:|---:|---:|---:|
@@ -172,3 +172,26 @@ python demand.py --top-mpc 0.9 --lower-mpc 0.5
 ```
 
 The gap disappears when both groups spend the same fraction of dividends. Reversing their spending rates reverses the ranking. A 6% price cut at unit elasticity lifts even the concentrated case above the original 30,000 orders. These are first-round scenarios for one sector. [Accounting and limits](RESEARCH.md#re-008--aggregate-demand)
+
+## RE-009 • Economic policy
+
+How much of a fixed monthly SEK 600,000 automation surplus reaches consumption now, and who accumulates assets? Compare **alternative uses of the same money** for 100 synthetic households.
+
+| Allocation | Monthly spending from budget | New assets after 10 years | New assets per displaced household |
+|---|---:|---:|---:|
+| Private dividends | 393,069 | 28,856,165 | 36,051 |
+| Employee ownership | 0 | 83,668,798 | 4,183,440 |
+| Citizen fund | 0 | 83,668,798 | 836,688 |
+| Universal basic income | 516,000 | 11,713,632 | 83,669 |
+| 50% cash + 50% citizen fund | 258,000 | 47,691,215 | 460,178 |
+
+All figures in real SEK. The two equity-only scenarios lock up all contributions and reinvest returns. Zero refers only to immediate spending from this allocation. The employee scheme covers 20 displaced households. The citizen fund attributes equal beneficial claims to all 100. Existing wealth and ordinary consumption are excluded.
+
+```sh
+python policy.py
+python policy.py --growth 0 --workers 40
+python policy.py --cash-share 0.75 --months 60
+python policy.py --top-mpc 0.9
+```
+
+[Policy assumptions and funding identity](RESEARCH.md#re-009--equal-budget-policy-comparison)

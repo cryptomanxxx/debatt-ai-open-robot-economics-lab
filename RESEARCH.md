@@ -14,7 +14,7 @@ This is a steady-state budget before taxes, financing and capital opportunity co
 
 ## Model sequence
 
-RE-001 through RE-008 are implemented. Each future module must publish inputs, units, timing, outputs and a falsifiable comparison.
+RE-001 through RE-009 are implemented. Each future module must publish inputs, units, timing, outputs and a falsifiable comparison.
 
 | ID | Question | Test or output |
 |---|---|---|
@@ -147,3 +147,21 @@ This partial-equilibrium experiment represents consumption with a single composi
 At fixed prices, the spending difference between the two savings profiles equals D times the change in s times (top_mpc − lower_mpc). Thus a negative effect is conditional on the spending assumptions. The comparison does not estimate those propensities. No investment response to savings, government feedback, trade, subsequent wage rounds or market clearing is modelled.
 
 CLI ranges are [0,1] for spending and transfer fractions, [0,10^15] for wages and other demand, [0.01,10^9] for base price and productivity, [0.1,10] for the price ratio and [0,5] for elasticity. Month and growth follow RE-005. Bounds are computational choices.
+
+## RE-009 • Equal-budget policy comparison
+
+Use the RE-008 default monthly transfer of SEK 600,000 as an exogenous distributable flow after operating and renewal costs. Alternative policies divert some or all of the private dividend stream. Every krona allocated elsewhere reduces the initial owners' payout one for one. The five scenarios are mutually exclusive. No extra government funds or debt are assumed.
+
+Hold initial entitlements fixed at the RE-007 concentrated year-15 top-decile share. For this two-group approximation divide each group's claims equally within it. Twenty of the lower 90 households have lost work. Displacement status determines employee eligibility only. It does not change spending rates or other income in this experiment.
+
+- Private ownership pays cash proportional to initial claims. Each household invests the unspent part privately.
+- Employee ownership buys equal new shares for displaced households only.
+- The citizen fund buys equal beneficial claims for all households. Attributed balances are not liquid individual accounts.
+- Universal basic income pays equal cash per household. This is a household-level proxy with no means test.
+- The hybrid splits the flow between universal cash and citizen fund shares. The cash fraction ranges from zero to one.
+
+For monthly cash C, equity allocation E and spending propensity m, immediate consumption is mC. Monthly investment is E + (1 − m)C. Sum consumption and investment across households to recover the budget. The lower 90 spend 90% of cash and the top ten spend 50% by assumption. Equalising these propensities removes the private versus universal spending gap.
+
+All investments receive the same assumed 3% annual real total return via RE-005 end-of-month contributions. Returns are reinvested and do not augment the next distributable flow. Use RE-007 to measure only newly accumulated assets. The resulting Gini excludes prior balances. A high Gini can reflect deliberate targeting of displaced workers. It cannot rank welfare or measure total inequality.
+
+Run for 1–1,200 months with 1–90 displaced households and monthly budget from zero to 10^12 SEK. Growth follows RE-005. JSON per_household rows report monthly cash, equity, spending and saving plus terminal holdings for one household in each group. No liquidation, taxation, administrative costs, endogenous production, labour supply or price feedback is included. This accounting comparison cannot identify an optimal policy or prove a sustainable payout.
