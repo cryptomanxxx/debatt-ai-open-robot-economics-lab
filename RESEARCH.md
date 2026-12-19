@@ -14,7 +14,7 @@ This is a steady-state budget before taxes, financing and capital opportunity co
 
 ## Model sequence
 
-RE-001 through RE-013 have initial executable models. Each module must publish inputs, units, timing, outputs and a falsifiable comparison.
+RE-001 through RE-014 have initial executable models. Each module must publish inputs, units, timing, outputs and a falsifiable comparison.
 
 | ID | Question | Test or output |
 |---|---|---|
@@ -31,6 +31,7 @@ RE-001 through RE-013 have initial executable models. Each module must publish i
 | RE-011 | Can more billed hours offset a higher cost of capital? | Compare hourly lease floors and minimum hours with fixed or negotiable software fees |
 | RE-012 | Can a lower-cost lessor enter and win contracts? | Test customer switching, launch value and the budget for replacement cohorts |
 | RE-013 | Does price defence preserve economic profit? | Decompose annual margin losses into price cuts and lost contracts across staggered renewals |
+| RE-014 | Can fleet scale offset expensive capital? | Compare hourly floors, surplus and full service under limited demand and staffing steps |
 
 ## Connecting bargaining power to household wealth
 
@@ -301,3 +302,51 @@ In the default path the incumbent quotes its floor in year four. Higher-priced l
 The price rules describe conditional strategies. Neither firm solves for an optimal bid. The model fixes quality, aggregate demand, cost of capital and budgets. It omits bid preparation and standby costs, changes in technology, further entrants and customer heterogeneity. Exact ties favour the current supplier, so very small discounts can attract buyers when switching is free. No empirical claim about the speed or inevitability of margin compression follows.
 
 Use the RE-012 input bounds with no delay. Response and pass-through lie in [0,1]. For repeated price updates, rational representations of the parsed decimal inputs must have denominators no larger than 10^12. Calculations compare exact fractions before converting output to JSON numbers.
+
+## RE-014 • Economies of scale in robot fleets
+
+### Research design
+
+Evaluate each fleet as a separate investment opportunity facing the same market. The counterfactuals separate an advantage due to size from an advantage due to funding. Neither firm takes orders from the other in this experiment. The RE-013 bidding process is held outside the model. Demand is an annual ceiling on accepted billed hours at an exogenous price. The operator can leave orders unfilled without penalty, except in the full-service comparison.
+
+### Costs and timing
+
+Use the RE-011 annual end-of-year capital charge A for a single list-price robot, a four-year life and no resale. Apply a discount d only to units after the procurement threshold Q. For a fleet of n units, list-price equivalents are W(n) = n − d·max(0,n − Q). Installed capital equals list price times W(n). The design assumes a single purchase, identical machines and unchanged terms throughout useful life.
+
+At 100 units annual operating costs reproduce the RE-001 and RE-011 baseline. The following split is illustrative. It replaces the $7,250 baseline once.
+
+| Operating cost | Annual cost rule | At 100 units per robot |
+|---|---:|---:|
+| Routine service, utilities, insurance and basic software | $5,000 per robot | $5,000 |
+| Shared management and infrastructure | $150,000 per fleet | $1,500 |
+| Service teams | $75,000 per started block of 100 | $750 |
+
+The per-robot component allocates $2,750 to service, $1,250 to utilities and insurance and $1,000 to software. The service team and shared budget account for the remainder of the original service and management totals. At 101 machines the operator adds a second team even if only one machine needs it.
+
+- Annual cost C(n) = A·W(n) + base·n + shared + team_cost·ceil(n/team_size).
+- Billed hours B(n) = min(demand, n·hours). Utilisation is B(n)/(n·hours).
+- The price floor is C(n)/B(n) when sales are positive. Economic surplus equals price·B(n) − C(n). Capital recovery includes the required return. No additional interest or depreciation is charged.
+
+### Choosing a fleet
+
+Enumerate every integer size from 1 to the search limit. Report the lowest hourly cost, highest strictly positive annual surplus and least annual cost that serves the entire positive demand. Smaller fleets win exact ties. The first feasible size minimises cost for full coverage because installed capital is strictly increasing and operating spending never declines. No launch earns zero and avoids all costs. If no investment improves on that option, the profitable choice is null. A null full-service choice indicates insufficient capacity within the search or zero demand. At zero demand, an installed fleet still incurs costs and all unit prices are undefined.
+
+### Measuring the financing disadvantage
+
+The benchmark uses a reference fleet of r machines at the rival rate. A second comparison gives the rival the selected fleet size n at that same rival rate. Both receive the same operating and procurement terms. The benchmark is a unit price at its own realised volume. It need not serve the full market.
+
+The five components of the hourly price difference sum to the selected floor less the reference rival floor. First compare both designs at full utilisation H per robot. Change the rate at size r, then change size at the focal rate. This order assigns the interaction between finance and purchasing to procurement.
+
+1. Financing equals the difference in annual capital charges per list-price machine times W(r)/(rH).
+2. Procurement equals the focal annual charge times [W(n)/n − W(r)/r] divided by H.
+3. Shared overhead equals shared·(1/n − 1/r)/H.
+4. Staffing equals the change in teams per robot times team cost divided by H.
+5. Idle capacity equals the difference between the two fleets' underutilisation penalties. Each penalty equals its actual hourly floor less its own full-use floor. Per-robot operating costs cancel at full utilisation.
+
+At the defaults these terms are +$0.3887, −$0.2760, −$0.3750, $0 and +$0.2196/h, respectively. Their unrounded sum is about −$0.0428/h. The minimum whole hours needed to match the reference price P are ceil(C(n)/P), holding P fixed. If the threshold exceeds capacity, extra demand alone cannot close the gap. The benchmark itself can change when varying demand. Inclusive competitive ranges list every size whose actual hourly cost is at most P. Staffing steps can split the range. With both rates at 4%, the default search returns 100 alone and 124–1,098.
+
+### Domain and limits
+
+Whole-number bounds are 1–20,000 robots for reference and search limit, selected size within the search, 1–20,000 robots per team, a discount threshold of 0–20,000, 1–8,760 hours per robot, 0–10^12 annual demand hours and 1–100 years of life. Rates lie in [0,1] and the discount lies in [0,1). Dollar inputs are nonnegative up to 10^12 with installed list price at least $1. Decimal inputs use rational denominators up to 10^12. The reference fleet can lie outside the search. All rankings apply only to the searched sizes.
+
+The discount, staffing rule, sales ceiling and shared expenses are hypotheses. No endogenous demand, geographic frictions, variable wear, queues, downtime correlation or gradual fleet expansion is modelled. Empirical work would need matched quotes by order size, service staffing and paid utilisation by location. The output cannot establish a lasting competitive advantage.
