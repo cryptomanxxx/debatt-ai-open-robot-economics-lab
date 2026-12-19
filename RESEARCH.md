@@ -14,7 +14,7 @@ This is a steady-state budget before taxes, financing and capital opportunity co
 
 ## Model sequence
 
-RE-001 through RE-011 have initial executable models. Each module must publish inputs, units, timing, outputs and a falsifiable comparison.
+RE-001 through RE-012 have initial executable models. Each module must publish inputs, units, timing, outputs and a falsifiable comparison.
 
 | ID | Question | Test or output |
 |---|---|---|
@@ -29,6 +29,7 @@ RE-001 through RE-011 have initial executable models. Each module must publish i
 | RE-009 | Which ownership rules broaden access? | Compare voluntary saving, worker stakes and citizen funds at equal funding |
 | RE-010 | Can the combined economy sustain demand? | Reconcile household and firm stocks and flows each period |
 | RE-011 | Can more billed hours offset a higher cost of capital? | Compare hourly lease floors and minimum hours with fixed or negotiable software fees |
+| RE-012 | Can a lower-cost lessor enter and win contracts? | Test customer switching, launch value and the budget for replacement cohorts |
 
 ## Connecting bargaining power to household wealth
 
@@ -227,3 +228,40 @@ At 4,200 hours the RE-002 $0.60 fee generates $720 above the platform's $1,800 c
 Use whole years (1–100), whole annual hours (1–8,760), and a focal capacity limit at least as large as focal hours and at most 8,760. Rates range from 0 to 1. Dollar inputs range from 0 to 10^12, installed cost is positive, resale cannot exceed cost and full resale requires positive fixed spending to keep price floors positive. These are scenario bounds. The calculation uses decimal representations of parsed inputs as rational numbers before rounding up. JSON reports fractional outputs as floating-point values.
 
 The comparison measures the price advantage conditional on the supplied rates. It cannot establish how quickly a new lessor enters, whether a customer receives the full saving, or whether excess returns disappear over time. Changes in wear, idle demand, credit losses, contract duration, switching costs and quality could change the result. Testing market entry would require observations of competing quotes, comparable terms, realised utilisation, residual proceeds and risk-adjusted financing costs over time.
+
+## RE-012 • Institutional capital and market entry
+
+### Question and timing
+
+Is a lower financing hurdle sufficient for an institutional lessor to launch? Compare an announced offer with staying out. Both suppliers deliver identical work for H billed hours per robot per year. Investment opportunities, discount rates and contract performance are deterministic. All prices and cash flows use real USD before tax. The designation “institutional” refers to assumed access to capital. No data from particular firms enter the experiment.
+
+Start with N one-robot customers at the incumbent. Exactly N/T contracts expire at the beginning of each year. Each new agreement runs for T years, equal to hardware life. Old equipment has zero terminal value. The entrant waits D full years, then decides once whether to launch and bid in every remaining tender through year Y. There is no option to defer again. Payments occur at year-end. Capital purchases and switching take place at contract start.
+
+### Price and participation
+
+Use the RE-011 annual capital charge A with installed cost K and zero resale. Operating spending F includes basic software. Defaults match RE-011 ($35,000 installed, $7,250 annual spending, 3,600 billed hours, four years). Each provider has an effective annual real required return. The incumbent quotes I = (F + Aᵢ)/H + markup, including on initial contracts. The entrant's floor E = (F + Aₑ)/H + entrant_fee. Markup and extra fee use USD per billed hour. The default markup and fee are zero, isolating capital costs.
+
+For a positive gap g = I − E the entrant offers P = I − s·g, passing a fixed share s of the gap to customers. The quote remains constant for all vintages. Let a(r) be the sum of (1+r)^(−j) for j from 1 to T. This factor equals T at zero rates.
+
+- A new customer accepts only if s·g·H·a(customer rate) exceeds the one-time switching expense S. Previously won customers renew at the same price without another switching charge.
+- Annual equipment budget B buys up to q = min(N/T, floor(B/K)) machines. Unused budget expires. Setup cost L comes from a separate budget. Equal-sized cohorts and constant q imply q new customers per active year for T years. Each subsequent cohort consists of q renewals and all q purchases are replacements. Active fleet in launch year number u is q·min(u,T).
+- A signed contract contributes (1−s)·g·H·a(entrant rate) in present value on its award date. Equivalently, discount the annual net operating receipts and subtract K once. This equivalence is tested directly.
+- At launch, weight W equals q times the sum of (1+entrant rate)^(−j) from j = 0 through Y−D−1. When customers would switch, the present value before setup is W·(1−s)·g·H·a(entrant rate). The entrant launches only if this exceeds L. The decision includes the entire contracted tail, with no additional awards beyond Y. Values are measured at launch, so different delays change both the valuation date and the available awards.
+
+For positive g and W, a mutually viable offer must satisfy both strict bounds
+
+```text
+S / [g H a(customer rate)] < s < 1 − L / [W g H a(entrant rate)].
+```
+
+If no such s exists the reported endpoints are null. The program tests the supplied offer even when another offer could work. Exact rational arithmetic on decimal representations of parsed inputs determines ties. Displayed bounds are rounded.
+
+### Measurement and limits
+
+The simulation reports the launch decision, prices, first strict majority, equipment purchases and active market shares. With no entry, realised entrant NPV and customer savings are zero. Potential launch NPV is null if there are no eligible awards. The maximum setup expense at break-even is reported as zero in that case. Annual incumbent economic margin equals markup times retained hours, conditional on the level cost assumption.
+
+The annual average hourly price excludes switching outlays. Customer savings subtract switching expense once per new customer and sum undiscounted flows in years 1 through Y only. The first year can show a cash loss even when discounted full-contract savings are positive. These window totals and launch NPV have different time bases and cannot be added.
+
+Bounds are 1–60 tender years, 0–60 years of delay, 1–20 years per contract, up to 10 million customers evenly divisible into positive cohorts and 1–8,760 billed hours. Rates and pass-through are fractions in [0,1]. Monetary inputs range from zero to 10^12 with installed cost at least $1.
+
+Fixed demand, guaranteed renewals of won contracts, homogeneous customers, constant annual budgets and an incumbent that never changes price drive the projected shares. Neither market entry dates nor financing costs are estimated. A budget increase, customer heterogeneity, further entrants or competitive repricing could change the result. Empirical tests would need contract vintages, matched bids, switching expenses, capital commitments and actual replacement spending.

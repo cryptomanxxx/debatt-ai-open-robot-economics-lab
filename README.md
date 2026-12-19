@@ -14,7 +14,7 @@ python robot.py
 python robot.py --hours 3600 --life 2 --fee 1
 ```
 
-Inputs are **synthetic**. RE-001 through RE-004 use constant USD per machine. RE-005 through RE-007 use constant SEK per household. RE-008 and RE-009 aggregate monthly flows. RE-010 uses annual real SEK flows and physical stocks. RE-011 uses real USD per robot. The JSON includes assumptions and unrounded model outputs. Record the command, Python version and commit with every result.
+Inputs are **synthetic**. RE-001 through RE-004 use constant USD per machine. RE-005 through RE-007 use constant SEK per household. RE-008 and RE-009 aggregate monthly flows. RE-010 uses annual real SEK flows and physical stocks. RE-011 uses real USD per robot. RE-012 aggregates real USD across lease contracts. The JSON includes assumptions and unrounded model outputs. Record the command, Python version and commit with every result.
 
 | Annual billed hours | Life in years | Extra platform fee per hour | Annual surplus after renewal | Break-even hourly price |
 |---:|---:|---:|---:|---:|
@@ -27,7 +27,7 @@ At fixed output a dollar of extra fees transfers $3,600 a year from the fleet to
 
 [Research programme and accounting assumptions](RESEARCH.md) · [MIT license](LICENSE)
 
-The website covers RE-001 through RE-010. Run RE-011 locally with Python. Empirical calibration remains open.
+The website covers RE-001 through RE-010. Run RE-011 and RE-012 locally with Python. Empirical calibration remains open.
 
 ## RE-002 • Hardware vs software
 
@@ -248,3 +248,38 @@ For each row, set `--rate` to the decimal return and run with `--fee 0` and `--f
 At 10% and 3,900 hours, only $8.35 per year remains at the rival's floor before any extra fee. At 4,200 hours the lessor could afford $0.3372/h while the platform needs $0.4286/h to cover its costs. With 4,400 available hours the two can find a mutually viable fee if enough hours sell. A fixed $0.60/h contract still misses the target.
 
 [Pricing equations, assumptions and limits](RESEARCH.md#re-011--cost-of-capital-and-robot-leasing) · [Python](leasing.py) · [Tests](test_leasing.py)
+
+## RE-012 • Institutional capital and market entry
+
+Can a cheaper source of capital win customers? An incumbent serves 1,000 robots on staggered four-year contracts. Each year 250 contracts expire. A new lessor with a 4% real required return competes with an incumbent requiring 10%. It offers half the price advantage from RE-011 to customers and pays $1 million to launch. These are synthetic inputs.
+
+With $5.25 million per year for equipment, the entrant buys 150 robots annually. Its share reaches 15%, 30%, 45% and 60% in the first four years. Starting in year five, replacing 150 machines consumes the entire budget. No further expansion occurs under these rules.
+
+| Annual purchase budget | Share in year 12 | First year over 50% | Customer savings over 12 years |
+|---:|---:|---:|---:|
+| $3.50 million | 40% | Never | $2,938,586 |
+| $5.25 million | 60% | 4 | $4,407,879 |
+| $8.75 million | 100% | 3 | $7,346,464 |
+
+Savings are undiscounted real USD across all customers, relative to keeping the incumbent at its unchanged price. The table assumes free switching.
+
+```sh
+python entry.py
+python entry.py --annual-budget 3500000
+python entry.py --annual-budget 8750000
+python entry.py --switching 2600 --pass-through 0.50
+python entry.py --switching 2600 --pass-through 0.60
+python entry.py --switching 2600 --pass-through 0.90
+```
+
+**Can a different offer work?** With a $2,600 upfront switching cost per robot, both sides gain when customers receive more than about 51.19% and less than about 86.55% of the hourly price advantage.
+
+| Share of advantage offered | Customer NPV on first contract | Entrant NPV at launch if accepted and pursued | Outcome |
+|---:|---:|---:|---|
+| 50% | −$60 | No awards | Customers stay |
+| 60% | +$448 | +$1,974,647 | Entry |
+| 90% | +$1,971 | −$256,338 | Entrant declines |
+
+The entrant values all years of each contract signed within the window. Customer NPV covers one initial four-year contract. The model fixes the incumbent bid and the entrant's offer rule. Industry-wide price responses remain open.
+
+[Method and assumptions](RESEARCH.md#re-012--institutional-capital-and-market-entry) · [Python](entry.py) · [Tests](test_entry.py)
