@@ -44,3 +44,23 @@ python hardware_software.py --fee 0.60
 | 4,200 | $0.60 | +$1,080 | $720 | +$1,800 |
 
 The final two runs create identical combined gains. Changing the fee determines who benefits. These synthetic budgets measure supplier surplus, excluding customer welfare. See [the assumptions](RESEARCH.md#re-002--fee-bargaining).
+
+## RE-003 • Market power
+
+What can an incumbent platform charge when the fleet can switch or exit? Run these synthetic one-year negotiations in order.
+
+```sh
+python market_power.py
+python market_power.py --bid 2000
+python market_power.py --bid 2000 --switching 1200
+python market_power.py --bid 1500
+```
+
+| Rival annual bid | Switching cost | Winner | Incumbent profit | Fleet gain vs unassisted |
+|---:|---:|---|---:|---:|
+| None | $0 | Incumbent | $900 | $900 |
+| $2,000 | $0 | Incumbent | $100 | $1,700 |
+| $2,000 | $1,200 | Incumbent | $700 | $1,100 |
+| $1,500 | $0 | Rival | $0 | $2,100 |
+
+All values are USD per machine. Repeat --bid to compare offers. Use --weight 1 to give the incumbent all gains over the best fallback. [Negotiation assumptions](RESEARCH.md#re-003--market-power).
