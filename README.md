@@ -64,3 +64,26 @@ python market_power.py --bid 1500
 | $1,500 | $0 | Rival | $0 | $2,100 |
 
 All values are USD per machine. Repeat --bid to compare offers. Use --weight 1 to give the incumbent all gains over the best fallback. [Negotiation assumptions](RESEARCH.md#re-003--market-power).
+
+## RE-004 • Fleet diversification
+
+How much protection does pooling provide if robots share dependencies? Each command calculates a one-year distribution without random sampling.
+
+```sh
+python fleet.py --robots 1 --groups 1
+python fleet.py --robots 100 --groups 1
+python fleet.py --robots 100 --groups 4
+python fleet.py --robots 100 --groups 100
+python fleet.py --robots 100 --groups 100 --obsolete 0
+```
+
+| Robots | Independent groups | Probability of fleet deficit | Expected uncovered USD per robot |
+|---:|---:|---:|---:|
+| 1 | 1 | 14.500% | 705.50 |
+| 100 | 1 | 14.500% | 705.50 |
+| 100 | 4 | 5.352% | 220.54 |
+| 100 | 100 | ≈5.000% | 211.50 |
+
+First four commands, synthetic inputs. Each group has a 10% chance of losing half its billed hours. A separate 5% chance of accelerated obsolescence applies to everyone. Expected annual surplus stays at $4,082.50 per robot. The last command removes common obsolescence for comparison.
+
+[Model and limitations](RESEARCH.md#re-004--fleet-diversification)
