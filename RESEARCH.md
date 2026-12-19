@@ -14,7 +14,7 @@ This is a steady-state budget before taxes, financing and capital opportunity co
 
 ## Model sequence
 
-RE-001 through RE-007 are implemented. Each future module must publish inputs, units, timing, outputs and a falsifiable comparison.
+RE-001 through RE-008 are implemented. Each future module must publish inputs, units, timing, outputs and a falsifiable comparison.
 
 | ID | Question | Test or output |
 |---|---|---|
@@ -133,3 +133,17 @@ The top group contributes 79.5% of new savings in the concentrated case. This is
 For custom cross-sections, call distribution([(count, holdings_per_household), ...]) in wealth.py. Use positive integer counts totalling at most 10^12 and finite nonnegative balances up to 10^300. Tied balances form one group. Sort from lowest to highest. Lorenz points give cumulative population and wealth fractions, with linear interpolation inside groups. Allocate proportional mass at percentile boundaries, including when a group crosses the cutoff.
 
 The population Gini equals one minus twice the trapezoidal area under the Lorenz curve, without a sample correction. The median averages the two central ranks for even populations. If total wealth is zero, shares of wealth, Lorenz coordinates and Gini are undefined (null). Participation, mean and median remain zero. The chart always uses the default experiment.
+
+## RE-008 • Aggregate demand
+
+This partial-equilibrium experiment represents consumption with a single composite good. All amounts are monthly SEK for the 100 synthetic households together. The wage-only benchmark holds robot productivity fixed so that changes in required robot hours isolate the demand channel. It is not a pre-automation production technology.
+
+1. Choose RE-007 month and growth (defaults 180 and 0.07). Take the top 10% share s of robot assets for each savings profile. All claims receive proportional dividends. Equal saving need not imply equal ownership.
+2. Transfer D = shift × wages from wages to distributed profit. Assume full distribution and unchanged household income W = 3,000,000. The default shift is 20%. No extra dividends are added to W. Payout feasibility is exogenous, independent of the RE-005 income target.
+3. At base prices, household spending C = (W − D) × wage_mpc + D × [(1 − s) × lower_mpc + s × top_mpc]. These constant spending fractions apply to wage income (90%), dividends of the bottom 90% by robot holdings (90%) and dividends of the top 10% (50%). With no intercept they also act as marginal propensities to consume. Remaining income is saved.
+4. Monthly orders Q = (C / P) × r^(−e) + other / P. Base price P is SEK 100 per unit. Other buyers order a fixed volume worth SEK 300,000 at base prices. Only household volumes respond to price ratio r (new price divided by P) and elasticity magnitude e. Both default to 1. The all-wage comparator always uses r = 1. The reported base-price spending and demand precede the price response. At e other than 1 the response can change actual expenditure without a household budget constraint.
+5. Divide Q by 20 accepted units per robot hour. Orders and hours are continuous requirements, with no inventories or capacity limits.
+
+At fixed prices, the spending difference between the two savings profiles equals D times the change in s times (top_mpc − lower_mpc). Thus a negative effect is conditional on the spending assumptions. The comparison does not estimate those propensities. No investment response to savings, government feedback, trade, subsequent wage rounds or market clearing is modelled.
+
+CLI ranges are [0,1] for spending and transfer fractions, [0,10^15] for wages and other demand, [0.01,10^9] for base price and productivity, [0.1,10] for the price ratio and [0,5] for elasticity. Month and growth follow RE-005. Bounds are computational choices.

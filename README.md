@@ -12,7 +12,7 @@ python robot.py
 python robot.py --hours 3600 --life 2 --fee 1
 ```
 
-Inputs are **synthetic**. RE-001 through RE-004 use constant USD per machine. RE-005 through RE-007 use constant SEK per household. The JSON includes assumptions and unrounded model outputs. Record the command, Python version and commit with every result.
+Inputs are **synthetic**. RE-001 through RE-004 use constant USD per machine. RE-005 through RE-007 use constant SEK per household. RE-008 aggregates monthly flows across the synthetic economy. The JSON includes assumptions and unrounded model outputs. Record the command, Python version and commit with every result.
 
 | Annual billed hours | Life in years | Extra platform fee per hour | Annual surplus after renewal | Break-even hourly price |
 |---:|---:|---:|---:|---:|
@@ -152,3 +152,23 @@ python lorenz.py > lorenz.svg
 ```
 
 [Distribution methods and assumptions](RESEARCH.md#re-007--wealth-distribution)
+
+## RE-008 • Aggregate demand and robot work
+
+Who buys the output? Shift SEK 600,000 of a monthly SEK 3 million wage bill to dividends. Use the RE-007 year-15 ownership shares to distribute those dividends. Only the allocation differs between the two transfer scenarios.
+
+| Monthly outcome | All wages | Equal saving | Concentrated saving |
+|---|---:|---:|---:|
+| Household income (SEK) | 3,000,000 | 3,000,000 | 3,000,000 |
+| Household spending at base prices (SEK) | 2,700,000 | 2,668,627 | 2,553,069 |
+| Orders including other buyers | 30,000 | 29,686 | 28,531 |
+| Robot hours required | 1,500.0 | 1,484.3 | 1,426.5 |
+
+```sh
+python demand.py
+python demand.py --top-mpc 0.9
+python demand.py --price-ratio 0.94 --elasticity 1
+python demand.py --top-mpc 0.9 --lower-mpc 0.5
+```
+
+The gap disappears when both groups spend the same fraction of dividends. Reversing their spending rates reverses the ranking. A 6% price cut at unit elasticity lifts even the concentrated case above the original 30,000 orders. These are first-round scenarios for one sector. [Accounting and limits](RESEARCH.md#re-008--aggregate-demand)
