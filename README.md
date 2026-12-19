@@ -14,7 +14,7 @@ python robot.py
 python robot.py --hours 3600 --life 2 --fee 1
 ```
 
-Inputs are **synthetic**. RE-001 through RE-004 use constant USD per machine. RE-005 through RE-007 use constant SEK per household. RE-008 and RE-009 aggregate monthly flows. RE-010 uses annual real SEK flows and physical stocks. RE-011 uses real USD per robot. RE-012 aggregates real USD across lease contracts. The JSON includes assumptions and unrounded model outputs. Record the command, Python version and commit with every result.
+Inputs are **synthetic**. RE-001 through RE-004 use constant USD per machine. RE-005 through RE-007 use constant SEK per household. RE-008 and RE-009 aggregate monthly flows. RE-010 uses annual real SEK flows and physical stocks. RE-011 uses real USD per robot. RE-012 and RE-013 aggregate real USD across lease contracts. The JSON includes assumptions and unrounded model outputs. Record the command, Python version and commit with every result.
 
 | Annual billed hours | Life in years | Extra platform fee per hour | Annual surplus after renewal | Break-even hourly price |
 |---:|---:|---:|---:|---:|
@@ -27,7 +27,7 @@ At fixed output a dollar of extra fees transfers $3,600 a year from the fleet to
 
 [Research programme and accounting assumptions](RESEARCH.md) · [MIT license](LICENSE)
 
-The website covers RE-001 through RE-010. Run RE-011 and RE-012 locally with Python. Empirical calibration remains open.
+The website covers RE-001 through RE-010. Run RE-011 through RE-013 locally with Python. Empirical calibration remains open.
 
 ## RE-002 • Hardware vs software
 
@@ -283,3 +283,33 @@ python entry.py --switching 2600 --pass-through 0.90
 The entrant values all years of each contract signed within the window. Customer NPV covers one initial four-year contract. The model fixes the incumbent bid and the entrant's offer rule. Industry-wide price responses remain open.
 
 [Method and assumptions](RESEARCH.md#re-012--institutional-capital-and-market-entry) · [Python](entry.py) · [Tests](test_entry.py)
+
+## RE-013 • Price competition and margin compression
+
+What does defending market share cost? Each year an entrant offers customers half the gap between the last incumbent quote and its own hourly cost. The incumbent may hold its price, close part of the gap to this bid or match it down to its cost floor. Only expiring contracts reprice. The initial **$0.60/hour incumbent markup** creates room to cut prices. Set it to zero for the original RE-012 baseline. All inputs are synthetic.
+
+| Incumbent response | Upfront switching cost per robot | Incumbent share in year 12 | Incumbent surplus in year 12 | Customer savings over 12 years |
+|---|---:|---:|---:|---:|
+| Hold | $0 | 40% | $864,000 | $11,211,879 |
+| Close half | $0 | 40% | $0 | $25,057,219 |
+| Match to floor | $0 | 40% | $0 | $26,173,643 |
+| Hold | $2,600 | 40% | $864,000 | $9,651,879 |
+| Close half | $2,600 | 85% | $0 | $21,688,268 |
+| Close 75% | $2,600 | 100% | $2,160,000 | $0 |
+
+Surplus measures annual revenue above operations and capital recovery at the required return. In row five, lost customers explain $324,000 of the $2.16 million annual loss. Lower prices on retained contracts explain $1,836,000. In the last row, the entrant anticipates no sales and stays out. Under the assumed timing the incumbent only cuts prices after launch.
+
+```sh
+python competition.py --response 0
+python competition.py
+python competition.py --response 1
+python competition.py --switching 2600 --response 0
+python competition.py --switching 2600
+python competition.py --switching 2600 --response 0.75
+python competition.py --response 1 --hold-bid
+python competition.py --markup 0
+```
+
+With free switching, a full match blocks a fixed opening bid (`--hold-bid`). With updated offers the entrant wins its first contracts in year two and reaches 60% in year five. The incumbent's cost floor limits further price cuts. This result depends on the specified bidding rules.
+
+[Model and accounting](RESEARCH.md#re-013--price-competition-and-margin-compression) · [Python](competition.py) · [Tests](test_competition.py)
