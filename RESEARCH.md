@@ -14,7 +14,7 @@ This is a steady-state budget before taxes, financing and capital opportunity co
 
 ## Model sequence
 
-Only RE-001 is implemented. Each future module must publish inputs, units, timing, outputs and a falsifiable comparison.
+RE-001 and RE-002 are implemented. Each future module must publish inputs, units, timing, outputs and a falsifiable comparison.
 
 | ID | Question | Test or output |
 |---|---|---|
@@ -38,3 +38,17 @@ Report the share of households covering a specified real income target before di
 ## Evidence protocol
 
 Identify synthetic, observed and estimated parameters separately. For observations record source, date, sampling frame, currency year and exclusions. For stochastic work publish seeds, generator versions, path counts, quantiles and sensitivity to dependence assumptions. Test accounting identities and boundary cases before interpreting results.
+
+## RE-002 • Fee bargaining
+
+Compare the same machine before and after adding a platform. Both cases retain RE-001's basic software budget. The incremental platform charges the fleet a fee on **all** assisted billed hours and incurs a separate annual delivery cost per robot. The outside option for the incremental platform is zero. No ownership valuation or capital return is inferred.
+
+Let H and A denote baseline and assisted annual billed hours, p customer revenue per hour, f the fee per assisted hour, and C annual platform cost. Incremental billed hours require available demand. The model holds hardware, useful life, wear costs and customer prices constant.
+
+- Fleet change = p(A − H) − fA.
+- Platform surplus = fA − C.
+- Combined change = p(A − H) − C.
+
+For A > 0, the platform needs at least C/A and the fleet can accept at most p(A − H)/A to preserve its baseline surplus. When the lower bound exceeds the upper, no nonnegative hourly fee satisfies both parties. A negative upper bound signals the fleet would need compensation. At zero assisted hours both bounds are undefined (JSON null). Preserving baseline surplus does not ensure solvency.
+
+The default interval runs from 3/7 to 6/7 USD per hour. Equal bargaining power is not assumed. Observed fees outside the interval could motivate testing switching costs or contractual commitments in RE-003. To estimate causal gains, compare matched shifts with similar demand, record rejected work and measure additional staffing, energy, downtime and replacement costs.

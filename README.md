@@ -26,3 +26,21 @@ At fixed output a dollar of extra fees transfers $3,600 a year from the fleet to
 [Research programme and accounting assumptions](RESEARCH.md) · [MIT license](LICENSE)
 
 The first release is a command-line experiment. Interactive models and empirical calibration are planned.
+
+## RE-002 • Hardware vs software
+
+Can software create surplus while leaving the fleet owner worse off? Compare annual USD per robot with a $5,600 unassisted surplus at 3,600 billed hours. Incremental software costs $1,800/year to deliver. Each accepted hour earns $6.
+
+```sh
+python hardware_software.py --assisted-hours 3600
+python hardware_software.py
+python hardware_software.py --fee 0.60
+```
+
+| Assisted hours | Fee/hour | Fleet change | Platform surplus | Combined change |
+|---:|---:|---:|---:|---:|
+| 3,600 | $1.00 | −$3,600 | $1,800 | −$1,800 |
+| 4,200 | $1.00 | −$600 | $2,400 | +$1,800 |
+| 4,200 | $0.60 | +$1,080 | $720 | +$1,800 |
+
+The final two runs create identical combined gains. Changing the fee determines who benefits. These synthetic budgets measure supplier surplus, excluding customer welfare. See [the assumptions](RESEARCH.md#re-002--fee-bargaining).
