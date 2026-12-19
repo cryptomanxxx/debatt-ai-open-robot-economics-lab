@@ -14,7 +14,7 @@ This is a steady-state budget before taxes, financing and capital opportunity co
 
 ## Model sequence
 
-RE-001 through RE-004 are implemented. Each future module must publish inputs, units, timing, outputs and a falsifiable comparison.
+RE-001 through RE-005 are implemented. Each future module must publish inputs, units, timing, outputs and a falsifiable comparison.
 
 | ID | Question | Test or output |
 |---|---|---|
@@ -78,3 +78,16 @@ For each life state and k from 0 to G, compute per-machine surplus S = RE-001 su
 - Expected surplus per robot = 5,600 − 21,600 × L × p − 8,750 × q.
 
 Pooling leaves the mean unchanged. With default assumptions the common two-year state puts a 5% floor under shortfall probability. The gap measures uncovered operating and renewal costs, not default probability or investor loss. No emergency reserves, debt, variable costs, contractual compensation, unequal weights or multi-year replacement timing are modelled. Real calibration would require joint downtime records, revenue lost per incident and observed retirement cohorts.
+
+## RE-005 • Household savings
+
+All amounts are constant purchasing-power SEK before taxes and fees. Use nonnegative initial capital, end-of-month saving and monthly target income (each at most 10^15 SEK). Rates are decimal fractions. Annual real total return g lies in (−1, 1] and the assumed annual payout y in [0.000001, 1]. These are numerical limits, not estimates.
+
+Starting at B(0) = initial, apply B(t) = B(t−1) × (1+g)^(1/12) + saving. Returns include reinvested distributions. No extra payout is added to growth. Target capital is 12 × income / y. Compare balances before display rounding, with relative tolerance 10^−80 for the monthly root.
+
+Two counterfactuals share the same history through the cutoff.
+
+1. Continue contributions through the horizon (maximum 1,200 months). Report the first month at or above target including month zero. JSON null means no crossing within this horizon.
+2. Stop contributions immediately after the cutoff month's deposit. Report the capital then, implied monthly income B(cutoff) × y / 12 and nonnegative gap against the income target. No withdrawal path is projected. Negative growth can undo an earlier crossing.
+
+Savings and rates are exogenous. No household assets are converted from the USD fleet model. This deterministic benchmark excludes wage dynamics, borrowing, taxes, investment volatility and any guarantee of capital preservation. RE-006 can vary displacement dates against this benchmark.

@@ -12,7 +12,7 @@ python robot.py
 python robot.py --hours 3600 --life 2 --fee 1
 ```
 
-All inputs are **synthetic**, in constant USD per machine. The JSON includes assumptions and unrounded model outputs. Record the command, Python version and commit with every result.
+Inputs are **synthetic**. RE-001 through RE-004 use constant USD per machine. RE-005 uses constant SEK per household. The JSON includes assumptions and unrounded model outputs. Record the command, Python version and commit with every result.
 
 | Annual billed hours | Life in years | Extra platform fee per hour | Annual surplus after renewal | Break-even hourly price |
 |---:|---:|---:|---:|---:|
@@ -87,3 +87,23 @@ python fleet.py --robots 100 --groups 100 --obsolete 0
 First four commands, synthetic inputs. Each group has a 10% chance of losing half its billed hours. A separate 5% chance of accelerated obsolescence applies to everyone. Expected annual surplus stays at $4,082.50 per robot. The last command removes common obsolescence for comparison.
 
 [Model and limitations](RESEARCH.md#re-004--fleet-diversification)
+
+## RE-005 • Household capital accumulation
+
+Can a household fund SEK 25,000 per month if wage-funded saving stops after 15 years? Compare continued saving with a switch to income at month 180.
+
+```sh
+python capital.py
+python capital.py --saving 20000
+python capital.py --initial 50000 --saving 3000 --cutoff 120
+```
+
+| Monthly saving (SEK) | First target month with continued saving | Monthly income at year 15 (SEK) | Monthly gap (SEK) |
+|---:|---:|---:|---:|
+| 1,000 | 631 | 1,296 | 23,704 |
+| 5,000 | 364 | 6,481 | 18,519 |
+| 10,000 | 263 | 12,963 | 12,037 |
+| 15,000 | 210 | 19,444 | 5,556 |
+| 20,000 | 176 | 25,925 | 0 |
+
+Zero starting capital, 7% effective annual real total return, 5% assumed annual payout. Both rates are illustrative and independent of fleet outcomes. A payout assumption cannot establish sustainable income. [Method and timing](RESEARCH.md#re-005--household-savings)
