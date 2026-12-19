@@ -14,7 +14,7 @@ This is a steady-state budget before taxes, financing and capital opportunity co
 
 ## Model sequence
 
-RE-001 through RE-005 are implemented. Each future module must publish inputs, units, timing, outputs and a falsifiable comparison.
+RE-001 through RE-006 are implemented. Each future module must publish inputs, units, timing, outputs and a falsifiable comparison.
 
 | ID | Question | Test or output |
 |---|---|---|
@@ -90,4 +90,30 @@ Two counterfactuals share the same history through the cutoff.
 1. Continue contributions through the horizon (maximum 1,200 months). Report the first month at or above target including month zero. JSON null means no crossing within this horizon.
 2. Stop contributions immediately after the cutoff month's deposit. Report the capital then, implied monthly income B(cutoff) × y / 12 and nonnegative gap against the income target. No withdrawal path is projected. Negative growth can undo an earlier crossing.
 
-Savings and rates are exogenous. No household assets are converted from the USD fleet model. This deterministic benchmark excludes wage dynamics, borrowing, taxes, investment volatility and any guarantee of capital preservation. RE-006 can vary displacement dates against this benchmark.
+Savings and rates are exogenous. No household assets are converted from the USD fleet model. This deterministic benchmark excludes wage dynamics, borrowing, taxes, investment volatility and any guarantee of capital preservation. RE-006 varies displacement dates against this benchmark.
+
+## RE-006 • Automation transition
+
+Each household loses all wage income once, immediately after its final deposit. Treat timing as an external scenario. No further savings, unemployment benefits, pension income, re-employment or asset sales enter the snapshot. Report the first month reaching the target through the loss date and coverage on that date separately. RE-005 supplies the balance, assumed payout and gap using constant purchasing-power SEK.
+
+The demonstration crosses each of three dates with these five pairs of starting capital and monthly saving in SEK. Each combination has weight one.
+
+| Starting capital | Monthly saving |
+|---:|---:|
+| 0 | 1,000 |
+| 0 | 5,000 |
+| 50,000 | 10,000 |
+| 500,000 | 15,000 |
+| 1,000,000 | 20,000 |
+
+Defaults assume 7% annual real total return and 5% annual payout. The design isolates timing between runs. Starting capital and savings vary together across profiles, so comparisons between profiles cannot isolate their individual effects. For a different joint distribution, pass counts and dates explicitly.
+
+```python
+from transition import Cohort, transition
+
+cases = [Cohort(count=80, initial=0, saving=3000, month=120),
+         Cohort(count=20, initial=500000, saving=10000, month=180)]
+print(transition(cases, growth=0.03)["outputs"])
+```
+
+Coverage is the share of represented households meeting the target at their respective loss dates. Average the positive part of each income gap using household counts. Surplus in one household cannot offset another household's gap. Divide the same gap sum by the uncovered count for conditional severity (null if all covered). These are event-time comparisons across different dates, not a simultaneous funding requirement. The model does not predict when automation will occur or how long savings will last.

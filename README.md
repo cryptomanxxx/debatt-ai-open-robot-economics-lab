@@ -12,7 +12,7 @@ python robot.py
 python robot.py --hours 3600 --life 2 --fee 1
 ```
 
-Inputs are **synthetic**. RE-001 through RE-004 use constant USD per machine. RE-005 uses constant SEK per household. The JSON includes assumptions and unrounded model outputs. Record the command, Python version and commit with every result.
+Inputs are **synthetic**. RE-001 through RE-004 use constant USD per machine. RE-005 and RE-006 use constant SEK per household. The JSON includes assumptions and unrounded model outputs. Record the command, Python version and commit with every result.
 
 | Annual billed hours | Life in years | Extra platform fee per hour | Annual surplus after renewal | Break-even hourly price |
 |---:|---:|---:|---:|---:|
@@ -107,3 +107,23 @@ python capital.py --initial 50000 --saving 3000 --cutoff 120
 | 20,000 | 176 | 25,925 | 0 |
 
 Zero starting capital, 7% effective annual real total return, 5% assumed annual payout. Both rates are illustrative and independent of fleet outcomes. A payout assumption cannot establish sustainable income. [Method and timing](RESEARCH.md#re-005--household-savings)
+
+## RE-006 • Automation transition
+
+How many households can cover a monthly target of SEK 25,000 when wages stop? Shift the same three waves of wage loss, holding household profiles fixed. The first loss month is set by --start. Later waves follow 60 and 120 months after the first.
+
+```sh
+python transition.py --start 60
+python transition.py --start 120
+python transition.py --start 180
+python transition.py --start 240
+```
+
+| Years of wage loss | Covered at loss | Mean gap, all (SEK/month) | Mean gap, uncovered only |
+|---|---:|---:|---:|
+| 5, 10, 15 | 2/15 | 15,363 | 17,727 |
+| 10, 15, 20 | 4/15 | 11,333 | 15,454 |
+| 15, 20, 25 | 7/15 | 8,298 | 15,558 |
+| 20, 25, 30 | 8/15 | 6,103 | 13,078 |
+
+These are 15 equally weighted synthetic cases per run. They do not estimate population shares. The remaining uncovered group can have a larger average gap when households with the smallest gaps leave it. [Profiles, weights and assumptions](RESEARCH.md#re-006--automation-transition)
