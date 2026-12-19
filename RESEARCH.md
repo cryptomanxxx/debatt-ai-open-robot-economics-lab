@@ -14,7 +14,7 @@ This is a steady-state budget before taxes, financing and capital opportunity co
 
 ## Model sequence
 
-RE-001 through RE-012 have initial executable models. Each module must publish inputs, units, timing, outputs and a falsifiable comparison.
+RE-001 through RE-013 have initial executable models. Each module must publish inputs, units, timing, outputs and a falsifiable comparison.
 
 | ID | Question | Test or output |
 |---|---|---|
@@ -30,6 +30,7 @@ RE-001 through RE-012 have initial executable models. Each module must publish i
 | RE-010 | Can the combined economy sustain demand? | Reconcile household and firm stocks and flows each period |
 | RE-011 | Can more billed hours offset a higher cost of capital? | Compare hourly lease floors and minimum hours with fixed or negotiable software fees |
 | RE-012 | Can a lower-cost lessor enter and win contracts? | Test customer switching, launch value and the budget for replacement cohorts |
+| RE-013 | Does price defence preserve economic profit? | Decompose annual margin losses into price cuts and lost contracts across staggered renewals |
 
 ## Connecting bargaining power to household wealth
 
@@ -265,3 +266,38 @@ The annual average hourly price excludes switching outlays. Customer savings sub
 Bounds are 1–60 tender years, 0–60 years of delay, 1–20 years per contract, up to 10 million customers evenly divisible into positive cohorts and 1–8,760 billed hours. Rates and pass-through are fractions in [0,1]. Monetary inputs range from zero to 10^12 with installed cost at least $1.
 
 Fixed demand, guaranteed renewals of won contracts, homogeneous customers, constant annual budgets and an incumbent that never changes price drive the projected shares. Neither market entry dates nor financing costs are estimated. A budget increase, customer heterogeneity, further entrants or competitive repricing could change the result. Empirical tests would need contract vintages, matched bids, switching expenses, capital commitments and actual replacement spending.
+
+## RE-013 • Price competition and margin compression
+
+### Controlled experiment
+
+Keep the RE-012 equipment costs, required returns, staggered four-year agreements, hours and budget. The challenger evaluates launch at the beginning of year one. Add a $0.60 per hour incumbent markup to make a positive price response possible. The markup accrues to the incumbent. A separate optional entrant fee raises the entrant's cost. With zero response the results reproduce RE-012 at the same markup and zero delay. With zero markup there is no scope to cut prices under the cost floor rule.
+
+### Tender sequence
+
+Let C and E denote the incumbent and entrant hourly floors from RE-011, inclusive of operating costs, capital recovery and any entrant fee. The starting quote I₀ = C + markup applies to all legacy contracts. All firms know the response rules and future opportunities. First compute a hypothetical path assuming launch.
+
+1. For I₀ > E the entrant quotes Pₜ = R − s(R − E), where s is pass-through and R is the previous incumbent quote. The hold-bid option fixes R at I₀. If I₀ ≤ E there is no cost advantage at the initial price.
+2. The incumbent sets Iₜ = max(C, Iₜ₋₁ − d(Iₜ₋₁ − Pₜ)). The response d runs from 0 to 1. This quote applies to all incumbent contracts awarded this year, including customers beyond the entrant's capacity. Quotes can move even if no customer switches in that tender.
+3. Each year N/T contracts expire. A departing incumbent customer gains (Iₜ − Pₜ)H times the customer annuity factor from RE-012, less the upfront switching cost. A strictly positive gain fills all entrant slots q = min(N/T, floor(annual budget / installed cost)). Otherwise only expiring entrant customers renew. Because Pₜ ≤ Iₜ under either rule, those customers have no cheaper incumbent offer. Ties keep the current supplier. Replacement units use the same budget as acquisitions.
+4. At launch, each year's awards contribute the number won times (Pₜ − E)H times the entrant annuity factor, discounted back by (1 + entrant rate)^(t−1) in the denominator. This includes payments after the final tender year for signed contracts. A first award later than year one is possible. The setup expense is still due at the start of year one. Launch requires a strictly positive net present value after setup.
+5. Without launch, all actual prices remain at I₀. No equipment purchases by the challenger, setup payments, switching costs or savings occur. Conditional contract PV retains the value before setup in the hypothetical tender path. A credible response may deter entry without any realised cut. This depends on the assumed commitment and timing.
+
+### Reading the accounts
+
+The active book has T cohorts. Only the expiring cohort changes supplier or price each year. Each row aggregates annual revenue at signed rates. Average hourly price excludes switching outlays. Savings subtract those outlays once for newly acquired customers and compare with continued service at I₀. All annual and window totals use undiscounted real USD. The separate launch calculation discounts complete contracts.
+
+Let M be the incumbent markup, n its retained units, H hours per machine, and V the sum of hourly prices across those units. Starting annual surplus is NHM. Current annual surplus is H(V − nC). The reduction splits exactly into
+
+- Lost volume at original markup = (N − n)HM.
+- Price reductions on retained business = H(nI₀ − V).
+
+A zero surplus means that the model covers operating costs and the required return on capital. Margin per billed hour is null for a supplier with no active contracts. Entrant annual surplus excludes the one-time setup cost, which enters the launch decision once. These measures cannot establish an equity return.
+
+In the default path the incumbent quotes its floor in year four. Higher-priced legacy agreements keep total incumbent surplus positive through year six. With a $2,600 switching expense the same price rule retains 850 customers by year twelve, yet the margin per retained hour still reaches zero. The entrant's annual surplus in year twelve is about $104,949 in that case, compared with $419,798 with free switching.
+
+### Limits
+
+The price rules describe conditional strategies. Neither firm solves for an optimal bid. The model fixes quality, aggregate demand, cost of capital and budgets. It omits bid preparation and standby costs, changes in technology, further entrants and customer heterogeneity. Exact ties favour the current supplier, so very small discounts can attract buyers when switching is free. No empirical claim about the speed or inevitability of margin compression follows.
+
+Use the RE-012 input bounds with no delay. Response and pass-through lie in [0,1]. For repeated price updates, rational representations of the parsed decimal inputs must have denominators no larger than 10^12. Calculations compare exact fractions before converting output to JSON numbers.
