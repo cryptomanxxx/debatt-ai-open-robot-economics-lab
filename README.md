@@ -1,5 +1,7 @@
 # Debatt-AI Open Robot Economics Lab
 
+**[Open the interactive research laboratory](https://debatt-ai-open-robot-economics-lab.mr-marcus-sweden.chatgpt.site)** — ten browser-based simulators, source links and scenario exports.
+
 Who captures the gains from automation, and can households build ownership before labour income falls?
 
 ## First experiment • RE-001
