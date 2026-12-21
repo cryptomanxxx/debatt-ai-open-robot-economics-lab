@@ -1,5 +1,7 @@
 name: Lab tests
 on:
+  push:
+    branches: [main]
   pull_request:
     branches: [main]
 permissions:
