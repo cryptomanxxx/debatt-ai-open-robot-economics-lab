@@ -1,0 +1,265 @@
+{
+  "model": "RE-016",
+  "data": "synthetic",
+  "stationary_outage": "1/10",
+  "annual_cash_usd": [
+    5600,
+    -5200
+  ],
+  "expected_annual_surplus_usd": 4520,
+  "exact_cross_checks": 36,
+  "rows": [
+    {
+      "years": 1,
+      "opening_buffer_usd": 0,
+      "persistence": "1/10",
+      "probability": "1/10",
+      "percent": 10.0
+    },
+    {
+      "years": 1,
+      "opening_buffer_usd": 0,
+      "persistence": "1/2",
+      "probability": "1/10",
+      "percent": 10.0
+    },
+    {
+      "years": 1,
+      "opening_buffer_usd": 0,
+      "persistence": "9/10",
+      "probability": "1/10",
+      "percent": 10.0
+    },
+    {
+      "years": 1,
+      "opening_buffer_usd": 5200,
+      "persistence": "1/10",
+      "probability": "0",
+      "percent": 0.0
+    },
+    {
+      "years": 1,
+      "opening_buffer_usd": 5200,
+      "persistence": "1/2",
+      "probability": "0",
+      "percent": 0.0
+    },
+    {
+      "years": 1,
+      "opening_buffer_usd": 5200,
+      "persistence": "9/10",
+      "probability": "0",
+      "percent": 0.0
+    },
+    {
+      "years": 1,
+      "opening_buffer_usd": 10400,
+      "persistence": "1/10",
+      "probability": "0",
+      "percent": 0.0
+    },
+    {
+      "years": 1,
+      "opening_buffer_usd": 10400,
+      "persistence": "1/2",
+      "probability": "0",
+      "percent": 0.0
+    },
+    {
+      "years": 1,
+      "opening_buffer_usd": 10400,
+      "persistence": "9/10",
+      "probability": "0",
+      "percent": 0.0
+    },
+    {
+      "years": 1,
+      "opening_buffer_usd": 20800,
+      "persistence": "1/10",
+      "probability": "0",
+      "percent": 0.0
+    },
+    {
+      "years": 1,
+      "opening_buffer_usd": 20800,
+      "persistence": "1/2",
+      "probability": "0",
+      "percent": 0.0
+    },
+    {
+      "years": 1,
+      "opening_buffer_usd": 20800,
+      "persistence": "9/10",
+      "probability": "0",
+      "percent": 0.0
+    },
+    {
+      "years": 4,
+      "opening_buffer_usd": 0,
+      "persistence": "1/10",
+      "probability": "109/1000",
+      "percent": 10.9
+    },
+    {
+      "years": 4,
+      "opening_buffer_usd": 0,
+      "persistence": "1/2",
+      "probability": "1/8",
+      "percent": 12.5
+    },
+    {
+      "years": 4,
+      "opening_buffer_usd": 0,
+      "persistence": "9/10",
+      "probability": "109/1000",
+      "percent": 10.9
+    },
+    {
+      "years": 4,
+      "opening_buffer_usd": 5200,
+      "persistence": "1/10",
+      "probability": "59/5000",
+      "percent": 1.18
+    },
+    {
+      "years": 4,
+      "opening_buffer_usd": 5200,
+      "persistence": "1/2",
+      "probability": "23/360",
+      "percent": 6.38888889
+    },
+    {
+      "years": 4,
+      "opening_buffer_usd": 5200,
+      "persistence": "9/10",
+      "probability": "491/5000",
+      "percent": 9.82
+    },
+    {
+      "years": 4,
+      "opening_buffer_usd": 10400,
+      "persistence": "1/10",
+      "probability": "1/1000",
+      "percent": 0.1
+    },
+    {
+      "years": 4,
+      "opening_buffer_usd": 10400,
+      "persistence": "1/2",
+      "probability": "1/40",
+      "percent": 2.5
+    },
+    {
+      "years": 4,
+      "opening_buffer_usd": 10400,
+      "persistence": "9/10",
+      "probability": "81/1000",
+      "percent": 8.1
+    },
+    {
+      "years": 4,
+      "opening_buffer_usd": 20800,
+      "persistence": "1/10",
+      "probability": "0",
+      "percent": 0.0
+    },
+    {
+      "years": 4,
+      "opening_buffer_usd": 20800,
+      "persistence": "1/2",
+      "probability": "0",
+      "percent": 0.0
+    },
+    {
+      "years": 4,
+      "opening_buffer_usd": 20800,
+      "persistence": "9/10",
+      "probability": "0",
+      "percent": 0.0
+    },
+    {
+      "years": 8,
+      "opening_buffer_usd": 0,
+      "persistence": "1/10",
+      "probability": "221969/2000000",
+      "percent": 11.09845
+    },
+    {
+      "years": 8,
+      "opening_buffer_usd": 0,
+      "persistence": "1/2",
+      "probability": "7469/51840",
+      "percent": 14.40779321
+    },
+    {
+      "years": 8,
+      "opening_buffer_usd": 0,
+      "persistence": "9/10",
+      "probability": "2235161/18000000",
+      "percent": 12.41756111
+    },
+    {
+      "years": 8,
+      "opening_buffer_usd": 5200,
+      "persistence": "1/10",
+      "probability": "615353/50000000",
+      "percent": 1.230706
+    },
+    {
+      "years": 8,
+      "opening_buffer_usd": 5200,
+      "persistence": "1/2",
+      "probability": "35077/466560",
+      "percent": 7.51821845
+    },
+    {
+      "years": 8,
+      "opening_buffer_usd": 5200,
+      "persistence": "9/10",
+      "probability": "453809417/4050000000",
+      "percent": 11.20517079
+    },
+    {
+      "years": 8,
+      "opening_buffer_usd": 10400,
+      "persistence": "1/10",
+      "probability": "13429/10000000",
+      "percent": 0.13429
+    },
+    {
+      "years": 8,
+      "opening_buffer_usd": 10400,
+      "persistence": "1/2",
+      "probability": "1909/51840",
+      "percent": 3.68248457
+    },
+    {
+      "years": 8,
+      "opening_buffer_usd": 10400,
+      "persistence": "9/10",
+      "probability": "951429/10000000",
+      "percent": 9.51429
+    },
+    {
+      "years": 8,
+      "opening_buffer_usd": 20800,
+      "persistence": "1/10",
+      "probability": "29/2000000",
+      "percent": 0.00145
+    },
+    {
+      "years": 8,
+      "opening_buffer_usd": 20800,
+      "persistence": "1/2",
+      "probability": "49/5760",
+      "percent": 0.85069444
+    },
+    {
+      "years": 8,
+      "opening_buffer_usd": 20800,
+      "persistence": "9/10",
+      "probability": "143613/2000000",
+      "percent": 7.18065
+    }
+  ]
+}
